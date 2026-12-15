@@ -19,15 +19,15 @@ export function SiteHeader() {
           />
         </a>
 
-        <nav aria-label="Sections" className="-mx-2 w-full overflow-x-auto sm:mx-0 sm:w-auto">
-          <ul className="flex items-center gap-1 font-mono text-small">
+        <nav aria-label="Sections" className="-mx-1.5 w-[calc(100%+0.75rem)] sm:mx-0 sm:w-auto">
+          <ul className="flex items-center justify-between font-mono text-label sm:gap-1 sm:text-small">
             {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  className="block rounded-chip px-2 py-2 whitespace-nowrap text-text-muted transition-colors duration-200 hover:bg-panel hover:text-text"
+                  className="block rounded-chip px-1.5 py-2 whitespace-nowrap sm:px-2 text-text-muted transition-colors duration-200 hover:bg-panel hover:text-text"
                 >
-                  <span aria-hidden="true" className="text-line-strong">
+                  <span aria-hidden="true" className="hidden text-line-strong sm:inline">
                     /
                   </span>
                   {item.label}
