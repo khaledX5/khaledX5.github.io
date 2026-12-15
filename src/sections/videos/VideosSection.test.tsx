@@ -28,6 +28,16 @@ describe('VideosSection', () => {
     expect(frames[0]?.getAttribute('src')).toContain('youtube-nocookie.com/embed/')
   })
 
+  it('moves keyboard focus to the player that replaced the play button', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<VideosSection />)
+
+    screen.getByRole('button', { name: `Play video: ${first.title}` }).focus()
+    await user.keyboard('{Enter}')
+
+    expect(container.querySelector('iframe')).toHaveFocus()
+  })
+
   it('links to the channel in a new tab', () => {
     render(<VideosSection />)
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { embedUrl, posterPath, type Video } from '../../data/videos.ts'
 import { PlayIcon } from '../../ui/icons.tsx'
 
@@ -12,12 +12,20 @@ interface VideoCardProps {
  */
 export function VideoCard({ video }: VideoCardProps) {
   const [playing, setPlaying] = useState(false)
+  const playerRef = useRef<HTMLIFrameElement>(null)
+
+  // The play button unmounts when pressed; hand focus to the player that
+  // replaced it so keyboard users keep their place.
+  useEffect(() => {
+    if (playing) playerRef.current?.focus()
+  }, [playing])
 
   return (
     <figure className="flex flex-col gap-3">
       <div className="relative aspect-9/16 overflow-hidden rounded-node border border-line bg-panel">
         {playing ? (
           <iframe
+            ref={playerRef}
             src={embedUrl(video)}
             title={video.title}
             allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
