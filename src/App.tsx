@@ -1,6 +1,7 @@
 import { SiteHeader } from './layout/SiteHeader.tsx'
 import { Hero } from './sections/Hero.tsx'
 import { JourneySection } from './sections/journey/JourneySection.tsx'
+import { ProjectsSection } from './sections/projects/ProjectsSection.tsx'
 import { SystemSection } from './sections/SystemSection.tsx'
 
 export function App() {
@@ -17,6 +18,7 @@ export function App() {
         <Hero />
         <SystemSection />
         <JourneySection />
+        <ProjectsSection />
       </main>
     </>
   )
