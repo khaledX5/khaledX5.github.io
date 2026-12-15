@@ -42,6 +42,7 @@ export function SiteHeader() {
           all systems normal
         </p>
       </Container>
+      <span aria-hidden="true" data-testid="trace-bar" className="trace-bar" />
     </header>
   )
 }

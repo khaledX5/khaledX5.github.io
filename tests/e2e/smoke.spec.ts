@@ -29,6 +29,8 @@ for (const viewport of VIEWPORTS) {
     })
 
     test('has no detectable accessibility violations', async ({ page }) => {
+      // Check the settled page: a section half way through its scroll reveal is see-through.
+      await page.emulateMedia({ reducedMotion: 'reduce' })
       await page.goto('/')
 
       const results = await new AxeBuilder({ page })

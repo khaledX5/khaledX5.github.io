@@ -70,6 +70,12 @@ Every text pair passes WCAG AA. Navy text on `accent` (5.4) and on `signal`
 - Case studies open with a View Transition: the card's panel grows into the
   dialog and shrinks back on close. The snapshots keep their real size and
   hand over with a short fade, so text never stretches.
+- Scroll motion is CSS only (scroll-driven animations): a 2 px trace under
+  the header grows as the visitor reads down the page, and section headers and
+  cards rise into place as they enter. Browsers without scroll timelines get
+  the finished page.
+- Accessibility checks (axe) run on the settled page with reduced motion: a
+  card half way through its reveal is see-through and would fail contrast.
 - `prefers-reduced-motion`: the map is shown complete and still, the trace is
   shown finished, no packets travel.
 

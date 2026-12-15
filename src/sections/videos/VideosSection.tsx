@@ -8,7 +8,10 @@ export function VideosSection() {
   return (
     <section id="videos" aria-labelledby="videos-heading" className="scroll-mt-20 py-16 md:py-24">
       <Container className="flex flex-col gap-12">
-        <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <header
+          data-reveal
+          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+        >
           <div className="flex max-w-160 flex-col gap-3">
             <p className="font-mono text-label tracking-label text-accent-hi">/videos</p>
             <h2 id="videos-heading" className="text-h2 font-semibold tracking-tight">
@@ -34,7 +37,7 @@ export function VideosSection() {
 
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 xl:grid-cols-6">
           {VIDEOS.map((video) => (
-            <li key={video.id}>
+            <li key={video.id} data-reveal>
               <VideoCard video={video} />
             </li>
           ))}

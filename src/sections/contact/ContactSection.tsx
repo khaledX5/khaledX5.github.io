@@ -8,7 +8,10 @@ export function ContactSection() {
   return (
     <section id="contact" aria-labelledby="contact-heading" className="scroll-mt-20 py-16 md:py-24">
       <Container>
-        <div className="flex flex-col gap-8 rounded-panel border border-line bg-surface p-6 md:p-12">
+        <div
+          data-reveal
+          className="flex flex-col gap-8 rounded-panel border border-line bg-surface p-6 md:p-12"
+        >
           <div className="flex max-w-160 flex-col gap-3">
             <p className="font-mono text-label tracking-label text-accent-hi">/contact</p>
             <h2 id="contact-heading" className="text-h2 font-semibold tracking-tight">

@@ -5,7 +5,7 @@ export function SystemSection() {
   return (
     <section id="system" aria-labelledby="system-heading" className="scroll-mt-20 py-16 md:py-24">
       <Container className="flex flex-col gap-10">
-        <header className="flex max-w-160 flex-col gap-3">
+        <header data-reveal className="flex max-w-160 flex-col gap-3">
           <p className="font-mono text-label tracking-label text-accent-hi">/system</p>
           <h2 id="system-heading" className="text-h2 font-semibold tracking-tight">
             One request, five services.
@@ -16,7 +16,7 @@ export function SystemSection() {
           </p>
         </header>
 
-        <figure className="rounded-panel border border-line bg-surface p-4 md:p-8">
+        <figure data-reveal className="rounded-panel border border-line bg-surface p-4 md:p-8">
           <div className="mx-auto max-w-80 md:max-w-96 lg:hidden">
             <SystemMap orientation="vertical" />
           </div>

@@ -30,6 +30,57 @@
 }
 
 /*
+ * Scroll-driven motion, CSS only. Browsers without scroll timelines, and visitors who ask
+ * for less motion, get the finished state: every section shown, the trace complete.
+ */
+@layer components {
+  /* How far down the page the visitor has read, drawn as a trace under the header. */
+  .trace-bar {
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 2px;
+    background-color: var(--color-accent-hi);
+    transform-origin: left;
+    pointer-events: none;
+  }
+}
+
+@keyframes trace-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trace-bar {
+      animation: trace-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    [data-reveal] {
+      animation: reveal var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 90%;
+    }
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .trace-bar {
+    display: none;
+  }
+}
+
+/*
  * A project card grows into its case study and shrinks back (see motion/viewTransition.ts).
  * The panel morphs; the two snapshots keep their real size, so text never stretches,
  * and hand over with a short fade.

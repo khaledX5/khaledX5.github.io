@@ -18,7 +18,7 @@ export function JourneySection() {
   return (
     <section id="journey" aria-labelledby="journey-heading" className="scroll-mt-20 py-16 md:py-24">
       <Container className="flex flex-col gap-12">
-        <header className="flex max-w-160 flex-col gap-3">
+        <header data-reveal className="flex max-w-160 flex-col gap-3">
           <p className="font-mono text-label tracking-label text-accent-hi">/journey</p>
           <h2 id="journey-heading" className="text-h2 font-semibold tracking-tight">
             The life of one notification.

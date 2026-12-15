@@ -51,6 +51,8 @@ test.describe('case studies', () => {
   })
 
   test('has no detectable accessibility violations while open', async ({ page }) => {
+    // Check the settled page: a section half way through its scroll reveal is see-through.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.goto('/#projects')
     await page.getByRole('button', { name: 'Open case study: REEHA RADAR' }).click()
     await expect(page.getByRole('dialog')).toBeVisible()
