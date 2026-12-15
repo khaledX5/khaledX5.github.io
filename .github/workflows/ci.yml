@@ -68,11 +68,41 @@ jobs:
           path: playwright-report
           retention-days: 7
 
+  visual:
+    name: Screenshot tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: verify
+    # Same image as npm run test:visual, so the baselines match pixel for pixel.
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --ipc=host
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compare with the baselines
+        run: npx playwright test --project=visual
+        env:
+          VISUAL: '1'
+
+      - name: Upload screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-diffs
+          path: test-results
+          retention-days: 7
+
   deploy:
     name: Deploy to GitHub Pages
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    needs: [verify, e2e]
+    needs: [verify, e2e, visual]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: read
