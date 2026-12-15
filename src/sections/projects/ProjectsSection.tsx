@@ -44,9 +44,9 @@ export function ProjectsSection() {
                 aria-labelledby={`project-${project.id}`}
                 className="flex h-full flex-col gap-5 rounded-panel border border-line bg-surface p-6 transition-colors duration-200 hover:border-line-strong md:p-8"
               >
-                <p className="flex items-center justify-between gap-4 font-mono text-label tracking-label">
-                  <span className="text-text-muted">{project.layer}</span>
-                  <span className="flex items-center gap-2 text-ok">
+                <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 font-mono text-label tracking-label">
+                  <span className="whitespace-nowrap text-text-muted">{project.layer}</span>
+                  <span className="flex items-center gap-2 whitespace-nowrap text-ok">
                     <span aria-hidden="true" className="size-2 rounded-full bg-ok" />
                     {statusOf(project)}
                   </span>
