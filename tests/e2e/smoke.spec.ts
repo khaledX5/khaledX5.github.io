@@ -20,6 +20,14 @@ for (const viewport of VIEWPORTS) {
       expect(overflow).toBe(0)
     })
 
+    test('opens a shared section link at that section', async ({ page }) => {
+      await page.goto('/#projects')
+
+      await expect(
+        page.getByRole('heading', { level: 2, name: 'Systems I have built.' }),
+      ).toBeInViewport()
+    })
+
     test('has no detectable accessibility violations', async ({ page }) => {
       await page.goto('/')
 

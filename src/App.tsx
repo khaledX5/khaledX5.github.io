@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { scrollToHash } from './layout/scrollToHash.ts'
 import { SiteHeader } from './layout/SiteHeader.tsx'
 import { Hero } from './sections/Hero.tsx'
 import { JourneySection } from './sections/journey/JourneySection.tsx'
@@ -8,6 +10,11 @@ import { SiteFooter } from './layout/SiteFooter.tsx'
 import { SystemSection } from './sections/SystemSection.tsx'
 
 export function App() {
+  // A shared link like /#projects: jump there once the sections exist.
+  useEffect(() => {
+    scrollToHash(window.location.hash)
+  }, [])
+
   return (
     <>
       <a
