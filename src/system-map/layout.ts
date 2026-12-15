@@ -42,10 +42,10 @@ interface Spec {
 }
 
 export const HORIZONTAL: Spec = {
-  nodeWidth: 136,
+  nodeWidth: 128,
   nodeHeight: 88,
   padding: 8,
-  step: 224,
+  step: 208,
   arrowGap: 6,
 }
 
