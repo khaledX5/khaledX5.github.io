@@ -37,6 +37,9 @@ test('takes over the prerendered page without a hydration mismatch', async ({ pa
   })
   page.on('pageerror', (error) => errors.push(error.message))
 
+  // A button still sliding in with its section's reveal can move out from under
+  // a click made the instant it scrolls into view; check hydration on a settled page.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
   await page.getByRole('button', { name: 'Simulate a provider outage' }).click()
 
