@@ -1,46 +1,55 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, type RefObject } from 'react'
 import type { Project } from '../../data/projects.ts'
 import { ButtonLink } from '../../ui/ButtonLink.tsx'
 import { ArrowUpRightIcon, CloseIcon } from '../../ui/icons.tsx'
 
 interface CaseStudyDialogProps {
+  readonly ref: RefObject<HTMLDialogElement | null>
   readonly project: Project | null
+  /** The visitor asked to close it (button, Escape or backdrop); the owner animates it shut. */
+  readonly onRequestClose: () => void
+  /** The dialog has closed. */
   readonly onClose: () => void
 }
 
 /**
- * A native modal dialog: the browser traps focus, closes it on Escape and
- * returns focus to the button that opened it.
+ * A native modal dialog: the browser traps focus and returns it to the button
+ * that opened it when the dialog closes.
  */
-export function CaseStudyDialog({ project, onClose }: CaseStudyDialogProps) {
-  const dialogRef = useRef<HTMLDialogElement>(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
+export function CaseStudyDialog({ ref, project, onRequestClose, onClose }: CaseStudyDialogProps) {
+  // A layout effect, so the dialog is open in the same frame a view transition snapshots.
+  useLayoutEffect(() => {
+    const dialog = ref.current
     if (dialog === null) return
     if (project !== null && !dialog.open) dialog.showModal()
     if (project === null && dialog.open) dialog.close()
-  }, [project])
+  }, [ref, project])
 
-  // Pointer convenience only: keyboard users close with Escape or the close button.
   useEffect(() => {
-    const dialog = dialogRef.current
+    const dialog = ref.current
     if (dialog === null) return
+    // Pointer convenience only: a click on the backdrop lands on the dialog element itself.
     const closeOnBackdrop = (event: MouseEvent) => {
-      // A click on the backdrop lands on the dialog element itself.
-      if (event.target === dialog) dialog.close()
+      if (event.target === dialog) onRequestClose()
+    }
+    // Escape: close the same animated way as the button.
+    const closeOnEscape = (event: Event) => {
+      event.preventDefault()
+      onRequestClose()
     }
     dialog.addEventListener('click', closeOnBackdrop)
+    dialog.addEventListener('cancel', closeOnEscape)
     return () => {
       dialog.removeEventListener('click', closeOnBackdrop)
+      dialog.removeEventListener('cancel', closeOnEscape)
     }
-  }, [])
+  }, [ref, onRequestClose])
 
   const headingId = project === null ? undefined : `case-${project.id}`
 
   return (
     <dialog
-      ref={dialogRef}
+      ref={ref}
       aria-labelledby={headingId}
       onClose={onClose}
       className="m-auto max-h-[90dvh] w-[calc(100%-2rem)] max-w-3xl overflow-y-auto rounded-panel border border-line bg-surface p-0 text-text backdrop:bg-bg/80 backdrop:backdrop-blur-sm"
@@ -60,7 +69,7 @@ export function CaseStudyDialog({ project, onClose }: CaseStudyDialogProps) {
             <button
               type="button"
               aria-label="Close case study"
-              onClick={() => dialogRef.current?.close()}
+              onClick={onRequestClose}
               className="grid size-11 shrink-0 place-items-center rounded-button border border-line-strong text-text-muted transition-colors duration-200 hover:border-accent-hi hover:text-accent-hi"
             >
               <CloseIcon />

@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import { PROJECTS, type Project } from '../../data/projects.ts'
+import { morph } from '../../motion/viewTransition.ts'
 import { Container } from '../../ui/Container.tsx'
 import { ExpandIcon } from '../../ui/icons.tsx'
 import { CaseStudyDialog } from './CaseStudyDialog.tsx'
@@ -10,6 +11,11 @@ const LINK_STATUS: Record<string, string> = {
   repo: 'open source',
 }
 
+/** The card and its case study share this name, so one morphs into the other. */
+const CASE_STUDY_MORPH = 'case-study'
+
+const cardId = (projectId: string): string => `card-${projectId}`
+
 function statusOf(project: Project): string {
   const first = project.links[0]
   return first === undefined ? '' : (LINK_STATUS[first.kind] ?? '')
@@ -18,6 +24,31 @@ function statusOf(project: Project): string {
 export function ProjectsSection() {
   const [openId, setOpenId] = useState<string | null>(null)
   const open = PROJECTS.find((project) => project.id === openId) ?? null
+  const dialogRef = useRef<HTMLDialogElement>(null)
+
+  const openCaseStudy = (projectId: string) => {
+    morph({
+      from: document.getElementById(cardId(projectId)),
+      to: () => dialogRef.current,
+      update: () => {
+        setOpenId(projectId)
+      },
+      name: CASE_STUDY_MORPH,
+    })
+  }
+
+  const closeCaseStudy = useCallback(() => {
+    const dialog = dialogRef.current
+    if (dialog === null) return
+    morph({
+      from: dialog,
+      to: () => (openId === null ? null : document.getElementById(cardId(openId))),
+      update: () => {
+        dialog.close()
+      },
+      name: CASE_STUDY_MORPH,
+    })
+  }, [openId])
 
   return (
     <section
@@ -41,6 +72,7 @@ export function ProjectsSection() {
           {PROJECTS.map((project) => (
             <li key={project.id}>
               <article
+                id={cardId(project.id)}
                 aria-labelledby={`project-${project.id}`}
                 className="flex h-full flex-col gap-5 rounded-panel border border-line bg-surface p-6 transition-colors duration-200 hover:border-line-strong md:p-8"
               >
@@ -72,7 +104,7 @@ export function ProjectsSection() {
                   aria-haspopup="dialog"
                   aria-label={`Open case study: ${project.name}`}
                   onClick={() => {
-                    setOpenId(project.id)
+                    openCaseStudy(project.id)
                   }}
                   className="mt-auto inline-flex min-h-12 w-fit items-center gap-2 rounded-button border border-accent bg-accent px-5 font-medium text-surface transition-colors duration-200 hover:border-accent-hi hover:bg-transparent hover:text-accent-hi"
                 >
@@ -86,7 +118,9 @@ export function ProjectsSection() {
       </Container>
 
       <CaseStudyDialog
+        ref={dialogRef}
         project={open}
+        onRequestClose={closeCaseStudy}
         onClose={() => {
           setOpenId(null)
         }}

@@ -29,6 +29,50 @@
   }
 }
 
+/*
+ * A project card grows into its case study and shrinks back (see motion/viewTransition.ts).
+ * The panel morphs; the two snapshots keep their real size, so text never stretches,
+ * and hand over with a short fade.
+ */
+::view-transition-group(case-study) {
+  animation-duration: var(--duration-transition);
+  animation-timing-function: var(--ease-out);
+  border-radius: var(--radius-panel);
+  overflow: clip;
+  background-color: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-line);
+}
+
+::view-transition-old(case-study),
+::view-transition-new(case-study) {
+  width: 100%;
+  height: 100%;
+  object-fit: none;
+  object-position: top left;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(case-study) {
+  animation: case-study-out calc(var(--duration-transition) * 0.4) var(--ease-out) both;
+}
+
+::view-transition-new(case-study) {
+  animation: case-study-in calc(var(--duration-transition) * 0.6) var(--ease-out)
+    calc(var(--duration-transition) * 0.3) both;
+}
+
+@keyframes case-study-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes case-study-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Motion is decoration here: people who ask for less motion get the finished state at once. */
 @media (prefers-reduced-motion: reduce) {
   *,

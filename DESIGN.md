@@ -67,6 +67,9 @@ Every text pair passes WCAG AA. Navy text on `accent` (5.4) and on `signal`
   out of a service and settle into the next one like real traffic.
 - Motion always explains the system: a packet moves because a message moves.
   Nothing loops or floats just to look busy.
+- Case studies open with a View Transition: the card's panel grows into the
+  dialog and shrinks back on close. The snapshots keep their real size and
+  hand over with a short fade, so text never stretches.
 - `prefers-reduced-motion`: the map is shown complete and still, the trace is
   shown finished, no packets travel.
 
