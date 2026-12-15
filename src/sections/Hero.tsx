@@ -6,7 +6,7 @@ import { ArrowDownIcon, DownloadIcon } from '../ui/icons.tsx'
 export function Hero() {
   return (
     <section aria-labelledby="hero-heading">
-      <Container className="flex min-h-[calc(100dvh-4rem)] flex-col justify-center gap-8 py-16">
+      <Container className="flex min-h-[calc(88dvh-4rem)] flex-col justify-center gap-8 py-16">
         <p className="flex items-center gap-3 font-mono text-label tracking-label text-signal">
           <span aria-hidden="true" className="size-2 rounded-full bg-signal shadow-packet" />
           following one request
