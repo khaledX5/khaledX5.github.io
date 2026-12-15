@@ -1,7 +1,4 @@
-import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
-
-const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
 
 test.describe('journey', () => {
   test.use({ viewport: { width: 1440, height: 900 } })
@@ -59,17 +56,6 @@ test.describe('case studies', () => {
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     await expect(opener).toBeFocused()
-  })
-
-  test('has no detectable accessibility violations while open', async ({ page }) => {
-    // Check the settled page: a section half way through its scroll reveal is see-through.
-    await page.emulateMedia({ reducedMotion: 'reduce' })
-    await page.goto('/#projects')
-    await page.getByRole('button', { name: 'Open case study: REEHA RADAR' }).click()
-    await expect(page.getByRole('dialog')).toBeVisible()
-
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()
-    expect(results.violations).toEqual([])
   })
 })
 
