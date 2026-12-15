@@ -21,3 +21,25 @@ test('preloads the fonts the first screen paints with', async ({ page, request }
     expect(response.status()).toBe(200)
   }
 })
+
+test('serves the content in the HTML, so it paints before the script runs', async ({ request }) => {
+  const html = await (await request.get('/')).text()
+
+  expect(html).toMatch(/<h1[^>]*>Every request, <br\/>traced\.<\/h1>/)
+  expect(html).toContain('Systems I have built.')
+  expect(html).toContain('khaledkaram113@gmail.com')
+})
+
+test('takes over the prerendered page without a hydration mismatch', async ({ page }) => {
+  const errors: string[] = []
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text())
+  })
+  page.on('pageerror', (error) => errors.push(error.message))
+
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Simulate a provider outage' }).click()
+
+  await expect(page.getByRole('heading', { name: 'The provider is down' })).toBeVisible()
+  expect(errors).toEqual([])
+})

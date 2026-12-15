@@ -5,7 +5,8 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-line py-8">
       <Container className="flex flex-col gap-2 font-mono text-label tracking-label text-text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>
+        {/* The page is prerendered at build time; the year may turn before the next build. */}
+        <p suppressHydrationWarning>
           © {new Date().getFullYear()} {PROFILE.name} · {PROFILE.location}
         </p>
         <p className="flex items-center gap-2">
