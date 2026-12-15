@@ -1,0 +1,87 @@
+# Design notes
+
+Working notes for the look and motion of this site. Tokens live in
+[`src/styles/tokens.css`](src/styles/tokens.css); this file explains them.
+
+## Direction: Night Ops
+
+The site is a live system map. One request travels a small architecture
+(client, API, Kafka, worker, database) as the visitor scrolls, and each service
+opens a real project. The look is an observability screen at night: deep navy,
+quiet lines, one amber request that is always the brightest thing on screen.
+
+Why it fits: the work being shown is backend architecture, which is usually
+invisible. Watching a message move, retry and land explains it faster than any
+paragraph. The navy and blue are the same as the Codenta channel, so the
+videos, the reels and this site read as one brand.
+
+Directions explored and set aside:
+
+- **Drafting Table**: a light engineering drawing on paper, vermillion accent.
+  Very readable, but it disconnects the site from the channel's brand.
+- **Kinetic Swiss**: huge condensed type that stretches on scroll. Strong, but
+  it says "designer" louder than "backend engineer".
+
+## Colour
+
+| Token         | Value     | Use                                   | Contrast on surface |
+| ------------- | --------- | ------------------------------------- | ------------------- |
+| `bg`          | `#000A1C` | page background                       |                     |
+| `surface`     | `#000F28` | main panels                           |                     |
+| `panel`       | `#071B3A` | service nodes, cards                  |                     |
+| `line`        | `#1C3358` | dividers, idle links                  | decorative          |
+| `line-strong` | `#2A4470` | borders, arrows                       | decorative          |
+| `text`        | `#E8EEF6` | body and headings                     | 16.4                |
+| `text-muted`  | `#8FA3BF` | secondary text, labels                | 7.4 (6.7 on panel)  |
+| `accent`      | `#028BEB` | links, active service, primary button | 5.4 (4.8 on panel)  |
+| `accent-hi`   | `#3AA8F5` | focus ring, hover                     | 7.4                 |
+| `signal`      | `#F2B544` | the request, and nothing else         | 10.4                |
+| `ok`          | `#3DD68C` | delivered                             | 10.2                |
+| `fail`        | `#F2665A` | retry, dead letter                    | 6.2                 |
+
+Every text pair passes WCAG AA. Navy text on `accent` (5.4) and on `signal`
+(10.4) is allowed for filled buttons and badges.
+
+## Type
+
+- **Geist** for everything readable, **Geist Mono** for labels, traces and code.
+  Both OFL-1.1, self-hosted, Latin subsets load first through `unicode-range`.
+- Scale: 12 label · 14 small · 16 body · 18 lead · 22 · 28 · 40 · 56, and a
+  fluid display size from 44 to 76 px.
+- Display headings track at −0.04em; mono labels at +0.06em.
+
+## Space and layout
+
+- 4 px base: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128.
+- Grid: 4 columns with 16 px margins on phones, 8 columns with 32 px on
+  tablets, 12 columns with 24 px gutters and 64 px margins from 1024 px.
+  Content stops at 1200 px.
+- Radius: 6 chips · 10 buttons · 12 service nodes · 20 panels.
+
+## Motion
+
+- Durations: 120 ms press · 200 ms hover · 320 ms reveal · 600 ms page-level
+  transition.
+- Easing: `ease-out` (`cubic-bezier(.2,.8,.2,1)`) for things arriving,
+  `ease-traffic` (`cubic-bezier(.6,0,.4,1)`) for packets, so they accelerate
+  out of a service and settle into the next one like real traffic.
+- Motion always explains the system: a packet moves because a message moves.
+  Nothing loops or floats just to look busy.
+- `prefers-reduced-motion`: the map is shown complete and still, the trace is
+  shown finished, no packets travel.
+
+## Rules
+
+Do:
+
+- Keep amber for the request only. If two things glow, neither means anything.
+- Pair every action button with an icon, and give every button a hover state
+  (solid fill turns into its own outline).
+- Write real content. No placeholder text, no invented numbers.
+- Check every new colour pair for contrast before using it.
+
+Don't:
+
+- Purple gradients, glassmorphism, glowing blobs, generic card grids.
+- Animate layout properties when a transform will do.
+- Load the scroll library before the page has painted.
