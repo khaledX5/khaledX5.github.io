@@ -46,19 +46,39 @@ interface Spec {
   readonly arrowGap: number
 }
 
+/** Where the text sits inside a service box, in viewBox units. fit.test.ts checks it fits. */
+export const NODE_TEXT = {
+  inset: 12,
+  numberBaseline: 26,
+  numberSize: 11,
+  labelBaseline: 52,
+  labelSize: 20,
+  techBaseline: 72,
+  techSize: 12,
+} as const
+
+/** Geist Mono advances every character by 0.6 em. */
+const MONO_ADVANCE = 0.6
+
+export function monoTextWidth(text: string, fontSize: number): number {
+  return text.length * fontSize * MONO_ADVANCE
+}
+
+// Sized so the longest tech line ("email · SMS · push") and link label ("via outbox")
+// fit with room to spare; fit.test.ts fails if the content outgrows them.
 export const HORIZONTAL: Spec = {
-  nodeWidth: 128,
+  nodeWidth: 154,
   nodeHeight: 88,
   padding: 8,
-  step: 208,
+  step: 244,
   arrowGap: 6,
 }
 
 export const VERTICAL: Spec = {
   nodeWidth: 232,
-  nodeHeight: 76,
+  nodeHeight: 84,
   padding: 8,
-  step: 140,
+  step: 148,
   arrowGap: 6,
 }
 

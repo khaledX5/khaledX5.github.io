@@ -17,10 +17,10 @@ export function SystemSection() {
         </header>
 
         <figure data-reveal className="rounded-panel border border-line bg-surface p-4 md:p-8">
-          <div className="mx-auto max-w-80 md:max-w-96 lg:hidden">
+          <div className="mx-auto max-w-80 md:max-w-96 xl:hidden">
             <SystemMap orientation="vertical" />
           </div>
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <SystemMap />
           </div>
           <figcaption className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-mono text-label tracking-label text-text-muted">

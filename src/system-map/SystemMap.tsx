@@ -3,7 +3,7 @@ import { stepAnchor } from '../data/journey.ts'
 import { describePath, requestPath, SYSTEM_LINKS, SYSTEM_NODES } from '../data/system.ts'
 import { useInView } from '../motion/useInView.ts'
 import { useReducedMotion } from '../motion/useReducedMotion.ts'
-import { layoutMap, linkTouchesNode, type Orientation } from './layout.ts'
+import { layoutMap, linkTouchesNode, NODE_TEXT, type Orientation } from './layout.ts'
 import { packetAt } from './packet.ts'
 
 interface SystemMapProps {
@@ -173,20 +173,30 @@ export function SystemMap({ orientation = 'horizontal' }: SystemMapProps) {
                 className="fill-panel stroke-line transition-[stroke] duration-200 group-data-[active=true]:stroke-accent-hi group-data-[highlight=true]:stroke-accent-hi"
               />
               <text
-                x={16}
-                y={26}
-                fontSize={11}
+                x={NODE_TEXT.inset}
+                y={NODE_TEXT.numberBaseline}
+                fontSize={NODE_TEXT.numberSize}
                 aria-hidden="true"
                 className="fill-signal font-mono"
               >
                 {String(index + 1).padStart(2, '0')}
               </text>
               {/* One text, so the link's name reads "Kafka notifications" with a space. */}
-              <text x={16}>
-                <tspan y={52} fontSize={20} fontWeight={600} className="fill-text font-sans">
+              <text x={NODE_TEXT.inset}>
+                <tspan
+                  y={NODE_TEXT.labelBaseline}
+                  fontSize={NODE_TEXT.labelSize}
+                  fontWeight={600}
+                  className="fill-text font-sans"
+                >
                   {node.label}
                 </tspan>{' '}
-                <tspan x={16} y={72} fontSize={12} className="fill-text-muted font-mono">
+                <tspan
+                  x={NODE_TEXT.inset}
+                  y={NODE_TEXT.techBaseline}
+                  fontSize={NODE_TEXT.techSize}
+                  className="fill-text-muted font-mono"
+                >
                   {node.tech}
                 </tspan>
               </text>

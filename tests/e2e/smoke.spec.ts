@@ -28,3 +28,19 @@ for (const viewport of VIEWPORTS) {
     })
   })
 }
+
+test.describe('system map text', () => {
+  for (const width of [375, 768, 1024, 1280, 1440, 1920]) {
+    test(`stays readable at ${String(width)}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto('/#system')
+
+      // The drawing scales with its box; work out what 12 px text in it renders at.
+      const renderedPx = await page.locator('#system svg:visible').evaluate((svg) => {
+        const viewBoxWidth = (svg as SVGSVGElement).viewBox.baseVal.width
+        return (12 * svg.getBoundingClientRect().width) / viewBoxWidth
+      })
+      expect(renderedPx).toBeGreaterThanOrEqual(10.5)
+    })
+  }
+})
