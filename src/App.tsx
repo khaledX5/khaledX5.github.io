@@ -3,6 +3,8 @@ import { Hero } from './sections/Hero.tsx'
 import { JourneySection } from './sections/journey/JourneySection.tsx'
 import { ProjectsSection } from './sections/projects/ProjectsSection.tsx'
 import { VideosSection } from './sections/videos/VideosSection.tsx'
+import { ContactSection } from './sections/contact/ContactSection.tsx'
+import { SiteFooter } from './layout/SiteFooter.tsx'
 import { SystemSection } from './sections/SystemSection.tsx'
 
 export function App() {
@@ -21,7 +23,9 @@ export function App() {
         <JourneySection />
         <ProjectsSection />
         <VideosSection />
+        <ContactSection />
       </main>
+      <SiteFooter />
     </>
   )
 }
