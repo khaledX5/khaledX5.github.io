@@ -34,7 +34,7 @@ export const SYSTEM_NODES: readonly SystemNode[] = [
 ]
 
 export const SYSTEM_LINKS: readonly SystemLink[] = [
-  { from: 'client', to: 'api', label: 'POST /notifications', mode: 'sync' },
+  { from: 'client', to: 'api', label: 'HTTP POST', mode: 'sync' },
   { from: 'api', to: 'kafka', label: 'publish', mode: 'async' },
   { from: 'kafka', to: 'worker', label: 'consume', mode: 'async' },
   { from: 'worker', to: 'mongodb', label: 'persist', mode: 'sync' },
@@ -60,4 +60,13 @@ export function requestPath(
     }
     return link
   })
+}
+
+/** Plain-language version of the path, for screen readers and link previews. */
+export function describePath(nodes: readonly SystemNode[], path: readonly SystemLink[]): string {
+  const labelOf = (id: NodeId): string => nodes.find((node) => node.id === id)?.label ?? id
+  const hops = path.map(
+    (link) => `${labelOf(link.from)} to ${labelOf(link.to)} (${link.label}, ${link.mode})`,
+  )
+  return `${hops.join(', then ')}.`
 }

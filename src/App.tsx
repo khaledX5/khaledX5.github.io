@@ -1,4 +1,5 @@
 import { SiteHeader } from './layout/SiteHeader.tsx'
+import { SystemSection } from './sections/SystemSection.tsx'
 import { Container } from './ui/Container.tsx'
 
 export function App() {
@@ -19,6 +20,7 @@ export function App() {
             Khaled Karam, senior backend engineer. Java, Spring Boot, Kafka and TypeScript.
           </p>
         </Container>
+        <SystemSection />
       </main>
     </>
   )
