@@ -1,0 +1,66 @@
+/*
+ * Night Ops design tokens. Single source of truth for colour, type, radius, shadow and motion.
+ * Contrast ratios (WCAG 2.2) are measured against --color-surface; see DESIGN.md.
+ */
+@theme {
+  --color-*: initial;
+  --color-bg: #000a1c;
+  --color-surface: #000f28;
+  --color-panel: #071b3a;
+  --color-line: #1c3358;
+  --color-line-strong: #2a4470;
+  --color-text: #e8eef6;
+  --color-text-muted: #8fa3bf;
+  --color-accent: #028beb;
+  --color-accent-hi: #3aa8f5;
+  --color-signal: #f2b544;
+  --color-ok: #3dd68c;
+  --color-fail: #f2665a;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', monospace;
+
+  --text-*: initial;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1rem;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.375rem;
+  --text-body: 1rem;
+  --text-body--line-height: 1.625rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+  --text-h4: 1.375rem;
+  --text-h4--line-height: 1.875rem;
+  --text-h3: 1.75rem;
+  --text-h3--line-height: 2.25rem;
+  --text-h2: 2.5rem;
+  --text-h2--line-height: 1.1;
+  --text-h1: 3.5rem;
+  --text-h1--line-height: 1.05;
+  --text-display: clamp(2.75rem, 1.6rem + 4.6vw, 4.75rem);
+  --text-display--line-height: 1.02;
+
+  --tracking-display: -0.04em;
+  --tracking-label: 0.06em;
+
+  --radius-chip: 6px;
+  --radius-button: 10px;
+  --radius-node: 12px;
+  --radius-panel: 20px;
+
+  --shadow-packet: 0 0 12px 3px rgb(242 181 68 / 0.55);
+  --shadow-node-active: 0 0 0 4px rgb(2 139 235 / 0.15);
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-traffic: cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+:root {
+  --duration-press: 120ms;
+  --duration-hover: 200ms;
+  --duration-reveal: 320ms;
+  --duration-transition: 600ms;
+  --content-max: 75rem;
+}
