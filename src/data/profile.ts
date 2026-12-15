@@ -4,4 +4,11 @@ export const PROFILE = {
   role: 'Senior backend engineer',
   cvPath: '/Khaled-Karam-CV.pdf',
   stack: ['Java', 'Spring Boot', 'Kafka', 'MongoDB', 'TypeScript'],
+  email: 'khaledkaram113@gmail.com',
+  location: 'Cairo, Egypt',
+  links: [
+    { label: 'GitHub', href: 'https://github.com/khaledX5' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/khaledkaram0' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@codentaforlearn' },
+  ],
 } as const
