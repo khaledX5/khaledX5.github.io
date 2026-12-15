@@ -63,7 +63,7 @@ export function JourneySection() {
               >
                 <article
                   aria-labelledby={`step-${step.id}`}
-                  className="flex w-full flex-col gap-3 rounded-panel border border-line bg-surface p-6 transition-[border-color,opacity] duration-300 lg:opacity-55 group-data-[failure=true]:border-fail/40 lg:group-data-[active=true]:border-accent-hi lg:group-data-[active=true]:opacity-100 lg:group-data-[failure=true]:group-data-[active=true]:border-fail"
+                  className="flex w-full flex-col gap-3 rounded-panel border border-line bg-surface p-6 transition-colors duration-300 group-data-[failure=true]:border-fail/40 lg:group-data-[active=true]:border-accent-hi lg:group-data-[active=true]:bg-panel lg:group-data-[failure=true]:group-data-[active=true]:border-fail"
                 >
                   <p className="flex items-center gap-3 font-mono text-label tracking-label">
                     <span className="text-signal">{String(index + 1).padStart(2, '0')}</span>
