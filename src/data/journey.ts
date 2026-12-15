@@ -106,6 +106,16 @@ export const FAILURE_PATH: readonly JourneyStep[] = [
   },
 ]
 
+/** Index of the first step the request spends at `node`, or -1 when it never gets there. */
+export function firstStepAt(steps: readonly JourneyStep[], node: NodeId): number {
+  return steps.findIndex((step) => step.at === node)
+}
+
+/** Id of the anchor on the first step at `node`. The system map links each service to it. */
+export function stepAnchor(node: NodeId): string {
+  return `journey-at-${node}`
+}
+
 /** The status shown after `stepIndex`: the last status any step up to it set, if any. */
 export function statusAt(
   steps: readonly JourneyStep[],

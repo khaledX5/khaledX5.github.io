@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { HORIZONTAL, layoutMap, VERTICAL } from './layout.ts'
+import { HORIZONTAL, layoutMap, linkTouchesNode, VERTICAL } from './layout.ts'
 
 describe('layoutMap', () => {
   it('places nodes left to right one step apart when horizontal', () => {
@@ -49,5 +49,18 @@ describe('layoutMap', () => {
 
   it.each([0, 1, 2.5])('rejects %s nodes', (count) => {
     expect(() => layoutMap(count, 'horizontal')).toThrow(RangeError)
+  })
+})
+
+describe('linkTouchesNode', () => {
+  it('matches the link into a node and the link out of it', () => {
+    const touching = [0, 1, 2, 3].filter((link) => linkTouchesNode(link, 2))
+
+    expect(touching).toEqual([1, 2])
+  })
+
+  it('gives the first and last node one link each', () => {
+    expect([0, 1, 2, 3].filter((link) => linkTouchesNode(link, 0))).toEqual([0])
+    expect([0, 1, 2, 3].filter((link) => linkTouchesNode(link, 4))).toEqual([3])
   })
 })

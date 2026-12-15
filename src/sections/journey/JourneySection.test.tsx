@@ -1,7 +1,8 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { FAILURE_PATH, HAPPY_PATH, statusAt } from '../../data/journey.ts'
+import { FAILURE_PATH, HAPPY_PATH, statusAt, stepAnchor } from '../../data/journey.ts'
+import { SYSTEM_NODES } from '../../data/system.ts'
 import { JourneySection } from './JourneySection.tsx'
 
 describe('statusAt', () => {
@@ -76,5 +77,25 @@ describe('JourneySection failure path', () => {
     await user.click(toggle)
 
     expect(screen.getByRole('heading', { name: 'The message goes out' })).toBeVisible()
+  })
+})
+
+describe('JourneySection anchors', () => {
+  it('marks the first step at every service, in both paths, so the map can link to it', async () => {
+    const user = userEvent.setup()
+    const { container } = render(<JourneySection />)
+    const anchoredSteps = () =>
+      SYSTEM_NODES.map((node) =>
+        container.querySelector(`#${stepAnchor(node.id)}`)?.getAttribute('data-step'),
+      )
+
+    expect(anchoredSteps()).toEqual(['0', '1', '2', '3', '4'])
+
+    await user.click(screen.getByRole('button', { name: 'Simulate a provider outage' }))
+
+    expect(anchoredSteps()).toEqual(['0', '1', '2', '3', '4'])
+    expect(container.querySelector(`#${stepAnchor('provider')} h3`)).toHaveTextContent(
+      'The provider is down',
+    )
   })
 })

@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { FAILURE_PATH, HAPPY_PATH, statusAt } from '../../data/journey.ts'
+import { FAILURE_PATH, firstStepAt, HAPPY_PATH, statusAt, stepAnchor } from '../../data/journey.ts'
 import { SYSTEM_NODES } from '../../data/system.ts'
 import { useActiveStep } from '../../motion/useActiveStep.ts'
 import { Container } from '../../ui/Container.tsx'
@@ -56,10 +56,11 @@ export function JourneySection() {
             {steps.map((step, index) => (
               <li
                 key={step.id}
+                id={firstStepAt(steps, step.at) === index ? stepAnchor(step.at) : undefined}
                 data-step={index}
                 data-active={index === active}
                 data-failure={step.failure === true}
-                className="group lg:flex lg:min-h-[55vh] lg:items-center"
+                className="group scroll-mt-24 lg:flex lg:min-h-[55vh] lg:scroll-mt-[10vh] lg:items-center"
               >
                 <article
                   aria-labelledby={`step-${step.id}`}

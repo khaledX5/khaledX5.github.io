@@ -70,6 +70,9 @@ Every text pair passes WCAG AA. Navy text on `accent` (5.4) and on `signal`
 - Case studies open with a View Transition: the card's panel grows into the
   dialog and shrinks back on close. The snapshots keep their real size and
   hand over with a short fade, so text never stretches.
+- Every service on the map is a link to its step in the journey. Hover or
+  keyboard focus lights the service and the links that touch it in blue
+  (amber stays with the packet); focus adds a stronger ring.
 - Scroll motion is CSS only (scroll-driven animations): a 2 px trace under
   the header grows as the visitor reads down the page, and section headers and
   cards rise into place as they enter. Browsers without scroll timelines get

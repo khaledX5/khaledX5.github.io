@@ -5,6 +5,11 @@
 
 export type Orientation = 'horizontal' | 'vertical'
 
+/** Link `linkIndex` runs from node `linkIndex` to node `linkIndex + 1`. */
+export function linkTouchesNode(linkIndex: number, nodeIndex: number): boolean {
+  return linkIndex === nodeIndex || linkIndex === nodeIndex - 1
+}
+
 export interface Box {
   readonly x: number
   readonly y: number
