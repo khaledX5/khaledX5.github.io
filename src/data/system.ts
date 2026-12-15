@@ -1,12 +1,12 @@
 /**
  * The architecture the site is drawn as: one notification request travelling
- * from a client to the delivery log. Order in SYSTEM_NODES is the order a
+ * from a client to the provider that delivers it. Order in SYSTEM_NODES is the order a
  * request visits them.
  */
 
-export type NodeId = 'client' | 'api' | 'kafka' | 'worker' | 'mongodb'
+export type NodeId = 'client' | 'api' | 'kafka' | 'worker' | 'provider'
 
-export type NodeKind = 'client' | 'service' | 'broker' | 'worker' | 'store'
+export type NodeKind = 'client' | 'service' | 'broker' | 'worker' | 'external'
 
 /** sync: the caller waits for the answer. async: fire and forget through the broker. */
 export type LinkMode = 'sync' | 'async'
@@ -30,14 +30,14 @@ export const SYSTEM_NODES: readonly SystemNode[] = [
   { id: 'api', label: 'API', tech: 'Spring Boot', kind: 'service' },
   { id: 'kafka', label: 'Kafka', tech: 'notifications', kind: 'broker' },
   { id: 'worker', label: 'Worker', tech: 'consumer group', kind: 'worker' },
-  { id: 'mongodb', label: 'MongoDB', tech: 'delivery log', kind: 'store' },
+  { id: 'provider', label: 'Provider', tech: 'email · SMS · push', kind: 'external' },
 ]
 
 export const SYSTEM_LINKS: readonly SystemLink[] = [
   { from: 'client', to: 'api', label: 'HTTP POST', mode: 'sync' },
-  { from: 'api', to: 'kafka', label: 'publish', mode: 'async' },
+  { from: 'api', to: 'kafka', label: 'via outbox', mode: 'async' },
   { from: 'kafka', to: 'worker', label: 'consume', mode: 'async' },
-  { from: 'worker', to: 'mongodb', label: 'persist', mode: 'sync' },
+  { from: 'worker', to: 'provider', label: 'send', mode: 'sync' },
 ]
 
 /**

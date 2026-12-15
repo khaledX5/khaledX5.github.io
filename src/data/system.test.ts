@@ -8,14 +8,14 @@ describe('system data', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it('connects the nodes into one path from client to mongodb', () => {
+  it('connects the nodes into one path from client to provider', () => {
     const path = requestPath(SYSTEM_NODES, SYSTEM_LINKS)
 
     expect(path.map((link) => `${link.from}>${link.to}`)).toEqual([
       'client>api',
       'api>kafka',
       'kafka>worker',
-      'worker>mongodb',
+      'worker>provider',
     ])
   })
 
@@ -29,7 +29,7 @@ describe('system data', () => {
     const broken: SystemLink[] = [
       { from: 'client', to: 'api', label: 'a', mode: 'sync' },
       { from: 'api', to: 'worker', label: 'b', mode: 'async' },
-      { from: 'worker', to: 'mongodb', label: 'c', mode: 'sync' },
+      { from: 'worker', to: 'provider', label: 'c', mode: 'sync' },
       { from: 'kafka', to: 'kafka', label: 'd', mode: 'async' },
     ]
 

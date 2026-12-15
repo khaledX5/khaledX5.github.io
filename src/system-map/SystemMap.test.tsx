@@ -9,7 +9,7 @@ describe('SystemMap', () => {
 
     const map = screen.getByRole('img', { name: /Path of one notification request/ })
     expect(map).toHaveAccessibleName(/Client to API \(HTTP POST, sync\)/)
-    expect(map).toHaveAccessibleName(/Worker to MongoDB \(persist, sync\)/)
+    expect(map).toHaveAccessibleName(/Worker to Provider \(send, sync\)/)
   })
 
   it('draws a box for every node and a line for every link', () => {

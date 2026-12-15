@@ -12,7 +12,7 @@ export function SystemSection() {
           </h2>
           <p className="text-body text-text-muted">
             Every project on this site lives somewhere on this path. Follow one notification from
-            the client to the delivery log.
+            the client to the provider that delivers it.
           </p>
         </header>
 
