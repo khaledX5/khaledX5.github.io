@@ -1,5 +1,6 @@
 import { SiteHeader } from './layout/SiteHeader.tsx'
 import { Hero } from './sections/Hero.tsx'
+import { JourneySection } from './sections/journey/JourneySection.tsx'
 import { SystemSection } from './sections/SystemSection.tsx'
 
 export function App() {
@@ -15,6 +16,7 @@ export function App() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <SystemSection />
+        <JourneySection />
       </main>
     </>
   )
