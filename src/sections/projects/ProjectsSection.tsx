@@ -70,6 +70,7 @@ export function ProjectsSection() {
                 <button
                   type="button"
                   aria-haspopup="dialog"
+                  aria-label={`Open case study: ${project.name}`}
                   onClick={() => {
                     setOpenId(project.id)
                   }}
@@ -77,7 +78,6 @@ export function ProjectsSection() {
                 >
                   <ExpandIcon />
                   Open case study
-                  <span className="sr-only">: {project.name}</span>
                 </button>
               </article>
             </li>
