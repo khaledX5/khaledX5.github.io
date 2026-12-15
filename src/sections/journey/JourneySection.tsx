@@ -1,16 +1,19 @@
-import { useRef } from 'react'
-import { HAPPY_PATH, statusAt } from '../../data/journey.ts'
+import { useRef, useState } from 'react'
+import { FAILURE_PATH, HAPPY_PATH, statusAt } from '../../data/journey.ts'
 import { SYSTEM_NODES } from '../../data/system.ts'
 import { useActiveStep } from '../../motion/useActiveStep.ts'
 import { Container } from '../../ui/Container.tsx'
+import { ZapIcon } from '../../ui/icons.tsx'
 import { TracePanel } from './TracePanel.tsx'
 
 const labelOf = (id: string) => SYSTEM_NODES.find((node) => node.id === id)?.label ?? id
 
 export function JourneySection() {
-  const steps = HAPPY_PATH
+  const [providerDown, setProviderDown] = useState(false)
+  const steps = providerDown ? FAILURE_PATH : HAPPY_PATH
   const listRef = useRef<HTMLOListElement>(null)
-  const active = useActiveStep(listRef, steps.length)
+  // The failure path is longer, so keep the index inside whichever path is showing.
+  const active = Math.min(useActiveStep(listRef, steps.length), steps.length - 1)
 
   return (
     <section id="journey" aria-labelledby="journey-heading" className="scroll-mt-20 py-16 md:py-24">
@@ -23,6 +26,22 @@ export function JourneySection() {
           <p className="text-body text-text-muted">
             Scroll to follow it through the notification platform, and see what the code does when a
             client retries or a service crashes halfway.
+          </p>
+          <button
+            type="button"
+            aria-pressed={providerDown}
+            onClick={() => {
+              setProviderDown((down) => !down)
+            }}
+            className="mt-3 inline-flex min-h-12 w-fit items-center gap-3 rounded-button border border-line-strong px-5 font-medium text-text transition-colors duration-200 hover:border-fail hover:bg-panel hover:text-fail aria-pressed:border-fail aria-pressed:bg-fail aria-pressed:text-surface aria-pressed:hover:bg-transparent aria-pressed:hover:text-fail"
+          >
+            <ZapIcon />
+            Simulate a provider outage
+          </button>
+          <p aria-live="polite" className="font-mono text-label tracking-label text-text-muted">
+            {providerDown
+              ? 'Showing the failure path: retries, then the dead-letter topic.'
+              : 'Showing the happy path.'}
           </p>
         </header>
 
@@ -39,11 +58,12 @@ export function JourneySection() {
                 key={step.id}
                 data-step={index}
                 data-active={index === active}
+                data-failure={step.failure === true}
                 className="group lg:flex lg:min-h-[55vh] lg:items-center"
               >
                 <article
                   aria-labelledby={`step-${step.id}`}
-                  className="flex w-full flex-col gap-3 rounded-panel border border-line bg-surface p-6 transition-[border-color,opacity] duration-300 lg:opacity-55 lg:group-data-[active=true]:border-accent-hi lg:group-data-[active=true]:opacity-100"
+                  className="flex w-full flex-col gap-3 rounded-panel border border-line bg-surface p-6 transition-[border-color,opacity] duration-300 lg:opacity-55 group-data-[failure=true]:border-fail/40 lg:group-data-[active=true]:border-accent-hi lg:group-data-[active=true]:opacity-100 lg:group-data-[failure=true]:group-data-[active=true]:border-fail"
                 >
                   <p className="flex items-center gap-3 font-mono text-label tracking-label">
                     <span className="text-signal">{String(index + 1).padStart(2, '0')}</span>

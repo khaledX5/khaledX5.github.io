@@ -13,6 +13,8 @@ export interface JourneyStep {
   readonly log: string
   /** The notification's status after this step, when the step changes it. */
   readonly status?: NotificationStatus
+  /** Steps that only happen when something goes wrong. */
+  readonly failure?: boolean
 }
 
 /** The happy path of one notification, as the notification platform handles it. */
@@ -60,6 +62,47 @@ export const HAPPY_PATH: readonly JourneyStep[] = [
     body: 'The worker publishes DeliveryStatusChanged. The API marks the notification as delivered, and the next GET says so.',
     log: 'DeliveryStatusChanged -> status=DELIVERED',
     status: 'DELIVERED',
+  },
+]
+
+/** Steps the happy and failure paths share: everything before the send. */
+const SHARED_STEPS = 4
+
+/** The same notification when the provider is down: retry topics, then the dead-letter topic. */
+export const FAILURE_PATH: readonly JourneyStep[] = [
+  ...HAPPY_PATH.slice(0, SHARED_STEPS),
+  {
+    id: 'provider-down',
+    at: 'provider',
+    title: 'The provider is down',
+    body: 'The send fails. Retrying in place would hold up every message behind it on the partition, so the event moves to a retry topic instead.',
+    log: 'send sms -> provider 503  attempt=1',
+    failure: true,
+  },
+  {
+    id: 'retry-topics',
+    at: 'kafka',
+    title: 'Retry topics with a growing delay',
+    body: 'The event is read again after 2 s, then 6 s, then 18 s, from three retry topics. Other notifications keep flowing in the meantime.',
+    log: 'retry-0 (2 s) -> retry-1 (6 s) -> retry-2 (18 s)',
+    failure: true,
+  },
+  {
+    id: 'dead-letter',
+    at: 'kafka',
+    title: 'The dead-letter topic keeps the evidence',
+    body: 'After four attempts the event lands on the dead-letter topic and stays there, so someone can inspect it and replay it.',
+    log: 'attempt=4 failed -> notifications.requested-dlt',
+    failure: true,
+  },
+  {
+    id: 'failed',
+    at: 'api',
+    title: 'The client sees why it failed',
+    body: 'The API marks the notification as failed and stores the reason, so a GET explains what happened instead of saying nothing.',
+    log: 'DeliveryStatusChanged -> status=FAILED  reason=provider unavailable',
+    status: 'FAILED',
+    failure: true,
   },
 ]
 

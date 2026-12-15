@@ -41,3 +41,11 @@ export function DownloadIcon(props: IconProps) {
     </Icon>
   )
 }
+
+export function ZapIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M13 3 5 14h6l-1 7 8-11h-6l1-7z" />
+    </Icon>
+  )
+}

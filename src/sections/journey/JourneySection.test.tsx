@@ -1,6 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
-import { HAPPY_PATH, statusAt } from '../../data/journey.ts'
+import { FAILURE_PATH, HAPPY_PATH, statusAt } from '../../data/journey.ts'
 import { JourneySection } from './JourneySection.tsx'
 
 describe('statusAt', () => {
@@ -39,5 +40,41 @@ describe('JourneySection', () => {
 
     expect(document.querySelector('[data-step="0"]')).toHaveAttribute('data-active', 'true')
     expect(screen.getByTestId('trace-panel')).toHaveAttribute('aria-hidden', 'true')
+  })
+})
+
+describe('JourneySection failure path', () => {
+  it('switches to retries and the dead-letter topic when the provider is down', async () => {
+    const user = userEvent.setup()
+    render(<JourneySection />)
+    const toggle = screen.getByRole('button', { name: 'Simulate a provider outage' })
+    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+
+    await user.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('heading', { name: 'Retry topics with a growing delay' })).toBeVisible()
+    expect(
+      screen.getByRole('heading', { name: 'The dead-letter topic keeps the evidence' }),
+    ).toBeVisible()
+    expect(screen.queryByRole('heading', { name: 'The message goes out' })).toBeNull()
+    expect(screen.getByText(/Showing the failure path/)).toBeInTheDocument()
+  })
+
+  it('shares the steps before the send and ends FAILED', () => {
+    expect(FAILURE_PATH.slice(0, 4)).toEqual(HAPPY_PATH.slice(0, 4))
+    expect(statusAt(FAILURE_PATH, FAILURE_PATH.length - 1)).toBe('FAILED')
+    expect(FAILURE_PATH.slice(4).every((step) => step.failure === true)).toBe(true)
+  })
+
+  it('goes back to the happy path on a second press', async () => {
+    const user = userEvent.setup()
+    render(<JourneySection />)
+    const toggle = screen.getByRole('button', { name: 'Simulate a provider outage' })
+
+    await user.click(toggle)
+    await user.click(toggle)
+
+    expect(screen.getByRole('heading', { name: 'The message goes out' })).toBeVisible()
   })
 })
