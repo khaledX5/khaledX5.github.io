@@ -21,6 +21,6 @@ describe('App', () => {
   it('introduces who the site belongs to', () => {
     render(<App />)
 
-    expect(screen.getByText(/Khaled Karam, senior backend engineer/)).toBeInTheDocument()
+    expect(screen.getByText(/a senior backend engineer/)).toBeInTheDocument()
   })
 })

@@ -1,0 +1,34 @@
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
+import { PROFILE } from '../data/profile.ts'
+import { Hero } from './Hero.tsx'
+
+describe('Hero', () => {
+  it('reads the headline as one sentence', () => {
+    render(<Hero />)
+
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Every request, traced.')
+  })
+
+  it('sends the first call to action to the system map', () => {
+    render(<Hero />)
+
+    expect(screen.getByRole('link', { name: 'Trace a request' })).toHaveAttribute('href', '#system')
+  })
+
+  it('offers the CV as a PDF download', () => {
+    render(<Hero />)
+
+    const cv = screen.getByRole('link', { name: 'Download CV' })
+    expect(cv).toHaveAttribute('href', PROFILE.cvPath)
+    expect(cv).toHaveAttribute('download')
+    expect(cv).toHaveAttribute('type', 'application/pdf')
+  })
+
+  it('lists the main stack', () => {
+    render(<Hero />)
+
+    const stack = screen.getByRole('list', { name: 'Main stack' })
+    expect(stack.children).toHaveLength(PROFILE.stack.length)
+  })
+})

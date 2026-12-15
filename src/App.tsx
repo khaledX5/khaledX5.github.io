@@ -1,6 +1,6 @@
 import { SiteHeader } from './layout/SiteHeader.tsx'
+import { Hero } from './sections/Hero.tsx'
 import { SystemSection } from './sections/SystemSection.tsx'
-import { Container } from './ui/Container.tsx'
 
 export function App() {
   return (
@@ -13,13 +13,7 @@ export function App() {
       </a>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Container className="flex min-h-[calc(100dvh-4rem)] flex-col justify-center gap-6">
-          <p className="font-mono text-label tracking-label text-signal">following one request</p>
-          <h1 className="text-display font-semibold tracking-display">Every request, traced.</h1>
-          <p className="max-w-160 text-lead text-text-muted">
-            Khaled Karam, senior backend engineer. Java, Spring Boot, Kafka and TypeScript.
-          </p>
-        </Container>
+        <Hero />
         <SystemSection />
       </main>
     </>
