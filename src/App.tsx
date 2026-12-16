@@ -7,7 +7,6 @@ import { ProjectsSection } from './sections/projects/ProjectsSection.tsx'
 import { VideosSection } from './sections/videos/VideosSection.tsx'
 import { ContactSection } from './sections/contact/ContactSection.tsx'
 import { SiteFooter } from './layout/SiteFooter.tsx'
-import { SystemSection } from './sections/SystemSection.tsx'
 
 export function App() {
   // A shared link like /#projects: jump there once the sections exist.
@@ -26,7 +25,6 @@ export function App() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
-        <SystemSection />
         <JourneySection />
         <ProjectsSection />
         <VideosSection />

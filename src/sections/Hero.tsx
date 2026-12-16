@@ -24,7 +24,7 @@ export function Hero() {
         </p>
 
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href="#system" icon={<ArrowDownIcon />}>
+          <ButtonLink href="#journey" icon={<ArrowDownIcon />}>
             Trace a request
           </ButtonLink>
           <ButtonLink

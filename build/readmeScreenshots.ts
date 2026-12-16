@@ -31,7 +31,6 @@ const SETTLE_MS = 1500
 const SHOTS: readonly Shot[] = [
   { file: 'home-desktop.png', width: 1440, height: 900 },
   { file: 'home-mobile.png', width: 375, height: 812, scale: 2 },
-  { file: 'system-map.png', width: 1440, height: 900, hash: '#system', clipHeight: 600 },
   {
     file: 'journey-failure.png',
     width: 1440,

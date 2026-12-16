@@ -10,11 +10,13 @@ test('serves the CV that the hero links to', async ({ page, request }) => {
   expect(response.headers()['content-type']).toContain('application/pdf')
 })
 
-test('takes the visitor to the system map from the first call to action', async ({ page }) => {
+test('takes the visitor to the request story from the first call to action', async ({ page }) => {
   await page.goto('/')
 
   await page.getByRole('link', { name: 'Trace a request' }).click()
 
-  await expect(page).toHaveURL(/#system$/)
-  await expect(page.getByRole('heading', { name: 'One request, five services.' })).toBeInViewport()
+  await expect(page).toHaveURL(/#journey$/)
+  await expect(
+    page.getByRole('heading', { name: 'The life of one notification.' }),
+  ).toBeInViewport()
 })

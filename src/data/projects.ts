@@ -11,7 +11,7 @@ export interface ProjectLink {
 export interface Project {
   readonly id: string
   readonly name: string
-  /** Where the project sits in a system like the one on the map. */
+  /** The kind of system the project is: backend, product, mobile client. */
   readonly layer: string
   readonly tagline: string
   readonly summary: string

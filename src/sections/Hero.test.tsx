@@ -10,10 +10,13 @@ describe('Hero', () => {
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Every request, traced.')
   })
 
-  it('sends the first call to action to the system map', () => {
+  it('sends the first call to action to the request story', () => {
     render(<Hero />)
 
-    expect(screen.getByRole('link', { name: 'Trace a request' })).toHaveAttribute('href', '#system')
+    expect(screen.getByRole('link', { name: 'Trace a request' })).toHaveAttribute(
+      'href',
+      '#journey',
+    )
   })
 
   it('offers the CV as a PDF download', () => {

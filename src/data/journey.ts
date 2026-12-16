@@ -111,7 +111,7 @@ export function firstStepAt(steps: readonly JourneyStep[], node: NodeId): number
   return steps.findIndex((step) => step.at === node)
 }
 
-/** Id of the anchor on the first step at `node`. The system map links each service to it. */
+/** Id of the anchor on the first step at `node`, so a link can open the story at one service. */
 export function stepAnchor(node: NodeId): string {
   return `journey-at-${node}`
 }

@@ -5,7 +5,6 @@ export interface NavItem {
 
 /** Section anchors, in page order. Each id matches a section added to the page. */
 export const NAV_ITEMS: readonly NavItem[] = [
-  { id: 'system', label: 'system' },
   { id: 'journey', label: 'journey' },
   { id: 'projects', label: 'projects' },
   { id: 'videos', label: 'videos' },

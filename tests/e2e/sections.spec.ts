@@ -16,17 +16,6 @@ test.describe('journey', () => {
     await expect(panel.locator('[data-status]')).toHaveText('DELIVERED')
   })
 
-  test('jumps from a service on the map to its step in the story', async ({ page }) => {
-    await page.goto('/#system')
-
-    await page.getByRole('link', { name: 'Kafka notifications' }).click()
-
-    await expect(page).toHaveURL(/#journey-at-kafka$/)
-    const step = page.locator('#journey-at-kafka')
-    await expect(step.getByRole('heading', { name: 'The outbox relay publishes' })).toBeInViewport()
-    await expect(step).toHaveAttribute('data-active', 'true')
-  })
-
   test('tells the failure path when the provider is down', async ({ page }) => {
     await page.goto('/#journey')
 
