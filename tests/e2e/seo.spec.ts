@@ -67,4 +67,13 @@ test.describe('link previews and icons', () => {
     const png = await fetchAsset(request, touchIcon ?? '', 'image/png')
     expect(pngSize(png)).toEqual({ width: 180, height: 180 })
   })
+
+  test('lets crawlers in and lists the page in the sitemap', async ({ request }) => {
+    const robots = (await fetchAsset(request, '/robots.txt', 'text/plain')).toString('utf8')
+    expect(robots).toContain('Allow: /')
+    expect(robots).toContain(`Sitemap: ${SITE}sitemap.xml`)
+
+    const sitemap = (await fetchAsset(request, '/sitemap.xml', 'xml')).toString('utf8')
+    expect(sitemap).toContain(`<loc>${SITE}</loc>`)
+  })
 })
