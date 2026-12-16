@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Link preview image</title>
+    <style>
+      @font-face {
+        font-family: 'Geist';
+        src: url('../../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+
+      @font-face {
+        font-family: 'Geist Mono';
+        src: url('../../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        display: flex;
+        flex-direction: column;
+        padding: 64px 80px 72px;
+        color: #e8eef6;
+        font-family: 'Geist', sans-serif;
+        background:
+          radial-gradient(640px 420px at 100% 0%, rgb(2 139 235 / 0.14), transparent 70%),
+          linear-gradient(rgb(28 51 88 / 0.25) 1px, transparent 1px) 0 0 / 48px 48px,
+          linear-gradient(90deg, rgb(28 51 88 / 0.25) 1px, transparent 1px) 0 0 / 48px 48px,
+          #000a1c;
+      }
+
+      .mono {
+        font-family: 'Geist Mono', monospace;
+      }
+
+      .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 22px;
+        letter-spacing: 0.02em;
+      }
+
+      .path {
+        color: #3aa8f5;
+      }
+
+      .cursor {
+        display: inline-block;
+        width: 11px;
+        height: 24px;
+        margin-left: 6px;
+        vertical-align: -4px;
+        background: #f2b544;
+      }
+
+      .status {
+        color: #8fa3bf;
+      }
+
+      .status::before {
+        content: '';
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        margin-right: 12px;
+        border-radius: 50%;
+        background: #3dd68c;
+      }
+
+      h1 {
+        margin: 56px 0 0;
+        font-size: 104px;
+        font-weight: 650;
+        line-height: 0.98;
+        letter-spacing: -0.04em;
+      }
+
+      .who {
+        margin: 28px 0 0;
+        font-size: 30px;
+        color: #8fa3bf;
+      }
+
+      .who strong {
+        font-weight: 500;
+        color: #e8eef6;
+      }
+
+      .map {
+        display: flex;
+        align-items: center;
+        margin-top: auto;
+      }
+
+      .node {
+        flex: none;
+        min-width: 156px;
+        padding: 14px 18px;
+        border: 2px solid #2a4470;
+        border-radius: 12px;
+        background: #071b3a;
+      }
+
+      .node.active {
+        border-color: #028beb;
+        box-shadow: 0 0 0 6px rgb(2 139 235 / 0.15);
+      }
+
+      .label {
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .tech {
+        margin-top: 4px;
+        font-size: 15px;
+        color: #8fa3bf;
+        white-space: nowrap;
+      }
+
+      .link {
+        position: relative;
+        flex: 1;
+        height: 0;
+        border-top: 2px solid #2a4470;
+      }
+
+      .link.async {
+        border-top-style: dashed;
+      }
+
+      .packet {
+        position: absolute;
+        top: -8px;
+        left: calc(50% - 7px);
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: #f2b544;
+        box-shadow: 0 0 16px 4px rgb(242 181 68 / 0.55);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar mono">
+      <span><span class="path">~/</span> khaled-karam<span class="cursor"></span></span>
+      <span class="status">khaledx5.github.io</span>
+    </div>
+
+    <h1>Every request,<br />traced.</h1>
+    <p class="who">
+      <strong>Khaled Karam</strong> · Senior backend engineer · Java, Spring Boot, Kafka
+    </p>
+
+    <div class="map">
+      <div class="node">
+        <div class="label">Client</div>
+        <div class="tech mono">web · mobile</div>
+      </div>
+      <div class="link"></div>
+      <div class="node">
+        <div class="label">API</div>
+        <div class="tech mono">Spring Boot</div>
+      </div>
+      <div class="link async"></div>
+      <div class="node active">
+        <div class="label">Kafka</div>
+        <div class="tech mono">notifications</div>
+      </div>
+      <div class="link async"><span class="packet"></span></div>
+      <div class="node">
+        <div class="label">Worker</div>
+        <div class="tech mono">consumer group</div>
+      </div>
+      <div class="link"></div>
+      <div class="node">
+        <div class="label">Provider</div>
+        <div class="tech mono">email · SMS · push</div>
+      </div>
+    </div>
+  </body>
+</html>

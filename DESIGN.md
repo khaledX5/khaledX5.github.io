@@ -97,3 +97,11 @@ Don't:
 - Purple gradients, glassmorphism, glowing blobs, generic card grids.
 - Animate layout properties when a transform will do.
 - Load the scroll library before the page has painted.
+
+## Icon and link preview
+
+- Favicon (`public/favicon.svg`): two service nodes on one link with the amber request
+  between them, the whole site in 16 px.
+- Link preview (`public/og-image.png`, 1200 × 630): the hero line and the request path, with
+  the packet on the Kafka → Worker hop. It is drawn from `build/social/` with the real fonts
+  and tokens; after changing it, run `npm run social:images` and commit the new images.
