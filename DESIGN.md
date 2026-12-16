@@ -6,7 +6,7 @@ Working notes for the look and motion of this site. Tokens live in
 ## Direction: Night Ops
 
 The site is a live system map. One request travels a small architecture
-(client, API, Kafka, worker, database) as the visitor scrolls, and each service
+(client, API, Kafka, worker, delivery provider) as the visitor scrolls, and each service
 opens a real project. The look is an observability screen at night: deep navy,
 quiet lines, one amber request that is always the brightest thing on screen.
 
