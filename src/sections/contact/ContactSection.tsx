@@ -1,8 +1,40 @@
 import { PROFILE } from '../../data/profile.ts'
 import { ButtonLink } from '../../ui/ButtonLink.tsx'
 import { Container } from '../../ui/Container.tsx'
-import { ArrowUpRightIcon, MailIcon } from '../../ui/icons.tsx'
-import { CopyEmailButton } from './CopyEmailButton.tsx'
+import type { ReactNode } from 'react'
+import { ArrowUpRightIcon, MailIcon, PhoneIcon } from '../../ui/icons.tsx'
+import { CopyButton } from './CopyButton.tsx'
+
+interface Channel {
+  /** Short mono label above the value. */
+  readonly label: string
+  /** What the visitor sees and copies. */
+  readonly value: string
+  readonly href: string
+  readonly action: string
+  readonly icon: ReactNode
+  /** The value's name in the copy button: "Copy email". */
+  readonly what: string
+}
+
+const CHANNELS: readonly Channel[] = [
+  {
+    label: 'email',
+    value: PROFILE.email,
+    href: `mailto:${PROFILE.email}`,
+    action: 'Send an email',
+    icon: <MailIcon />,
+    what: 'email',
+  },
+  {
+    label: 'phone',
+    value: PROFILE.phone.display,
+    href: `tel:${PROFILE.phone.tel}`,
+    action: 'Call me',
+    icon: <PhoneIcon />,
+    what: 'phone number',
+  },
+]
 
 export function ContactSection() {
   return (
@@ -18,26 +50,34 @@ export function ContactSection() {
               Have a system that needs to stay up?
             </h2>
             <p className="text-body text-text-muted">
-              I am open to senior backend roles, remote or in Europe. The fastest way to reach me is
-              email.
+              I am open to senior backend roles, remote or in Europe. Email or call, whichever is
+              quicker for you.
             </p>
           </div>
 
-          <p className="font-mono text-lead break-all">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              className="text-text underline decoration-line-strong underline-offset-8 transition-colors duration-200 hover:text-accent-hi hover:decoration-accent-hi"
-            >
-              {PROFILE.email}
-            </a>
-          </p>
-
-          <div className="flex flex-wrap gap-3">
-            <ButtonLink href={`mailto:${PROFILE.email}`} icon={<MailIcon />}>
-              Send an email
-            </ButtonLink>
-            <CopyEmailButton email={PROFILE.email} />
-          </div>
+          <ul aria-label="Direct contact" className="grid gap-8 md:grid-cols-2">
+            {CHANNELS.map((channel) => (
+              <li key={channel.label} className="flex flex-col gap-4">
+                <p className="font-mono text-label tracking-label text-text-muted">
+                  {channel.label}
+                </p>
+                <p className="font-mono text-lead break-all">
+                  <a
+                    href={channel.href}
+                    className="text-text underline decoration-line-strong underline-offset-8 transition-colors duration-200 hover:text-accent-hi hover:decoration-accent-hi"
+                  >
+                    {channel.value}
+                  </a>
+                </p>
+                <div className="flex flex-wrap gap-3">
+                  <ButtonLink href={channel.href} icon={channel.icon}>
+                    {channel.action}
+                  </ButtonLink>
+                  <CopyButton value={channel.value} what={channel.what} />
+                </div>
+              </li>
+            ))}
+          </ul>
 
           <ul
             aria-label="Profiles"

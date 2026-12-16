@@ -97,7 +97,7 @@ test.describe('videos', () => {
   })
 })
 
-test('the contact section offers the email', async ({ page }) => {
+test('the contact section offers the email and the phone', async ({ page }) => {
   await page.goto('/')
 
   await page.getByRole('link', { name: 'contact' }).click()
@@ -109,4 +109,5 @@ test('the contact section offers the email', async ({ page }) => {
     'href',
     /^mailto:/,
   )
+  await expect(page.getByRole('link', { name: 'Call me' })).toHaveAttribute('href', /^tel:\+20/)
 })

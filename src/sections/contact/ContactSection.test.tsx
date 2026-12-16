@@ -22,6 +22,30 @@ describe('ContactSection', () => {
     )
   })
 
+  it('shows the phone number as a tel link and a call button', () => {
+    render(<ContactSection />)
+
+    expect(screen.getByRole('link', { name: PROFILE.phone.display })).toHaveAttribute(
+      'href',
+      `tel:${PROFILE.phone.tel}`,
+    )
+    expect(screen.getByRole('link', { name: 'Call me' })).toHaveAttribute(
+      'href',
+      `tel:${PROFILE.phone.tel}`,
+    )
+  })
+
+  it('copies the phone number as it is shown', async () => {
+    const user = userEvent.setup()
+    render(<ContactSection />)
+    const writeText = vi.fn(() => Promise.resolve())
+    stubClipboard(writeText)
+
+    await user.click(screen.getByRole('button', { name: 'Copy phone number' }))
+
+    expect(writeText).toHaveBeenCalledWith(PROFILE.phone.display)
+  })
+
   it('links every profile in a new tab without the opener', () => {
     render(<ContactSection />)
 

@@ -6,6 +6,8 @@ export const PROFILE = {
   cvPath: '/Khaled-Karam-CV.pdf',
   stack: ['Java', 'Spring Boot', 'Kafka', 'MongoDB', 'TypeScript'],
   email: 'khaledkaram113@gmail.com',
+  /** Shown as written; `tel` is what the dialler gets. */
+  phone: { display: '+20 120 607 8520', tel: '+201206078520' },
   location: 'Cairo, Egypt',
   links: [
     { label: 'GitHub', href: 'https://github.com/khaledX5' },
