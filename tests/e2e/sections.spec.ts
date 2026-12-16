@@ -1,5 +1,23 @@
 import { expect, test } from '@playwright/test'
 
+test.describe('about', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  test('opens from the header and shows a span when it is clicked', async ({ page }) => {
+    await page.goto('/')
+
+    await page.getByRole('link', { name: 'about' }).click()
+
+    await expect(
+      page.getByRole('heading', { name: 'The engineer behind the trace.' }),
+    ).toBeInViewport()
+    const solera = page.getByRole('button', { name: /Solera/ })
+    await solera.click()
+    await expect(solera).toHaveAttribute('aria-expanded', 'true')
+    await expect(page.getByRole('list', { name: 'Stack at Solera' })).toBeVisible()
+  })
+})
+
 test.describe('journey', () => {
   test.use({ viewport: { width: 1440, height: 900 } })
 

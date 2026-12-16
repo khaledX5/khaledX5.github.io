@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { scrollToHash } from './layout/scrollToHash.ts'
 import { SiteHeader } from './layout/SiteHeader.tsx'
 import { Hero } from './sections/Hero.tsx'
+import { AboutSection } from './sections/about/AboutSection.tsx'
 import { JourneySection } from './sections/journey/JourneySection.tsx'
 import { ProjectsSection } from './sections/projects/ProjectsSection.tsx'
 import { VideosSection } from './sections/videos/VideosSection.tsx'
@@ -25,6 +26,7 @@ export function App() {
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
+        <AboutSection />
         <JourneySection />
         <ProjectsSection />
         <VideosSection />

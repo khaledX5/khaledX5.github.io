@@ -71,6 +71,37 @@
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
+
+    /* Career spans grow from their start date as each row scrolls in. */
+    .career-bar {
+      transform-origin: left;
+      animation: trace-progress var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 35%;
+    }
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes still-running {
+  50% {
+    box-shadow: 0 0 0 6px rgb(242 181 68 / 0);
+    transform: translate(-50%, -50%) scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal-cursor {
+    animation: cursor-blink 1.1s steps(1) infinite;
+  }
+
+  .career-now {
+    animation: still-running 2.4s var(--ease-out) infinite;
   }
 }
 

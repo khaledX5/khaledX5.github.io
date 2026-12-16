@@ -46,3 +46,43 @@ test.describe('scroll motion with reduced motion', () => {
     expect(await traceProgress(page)).toBe(1)
   })
 })
+
+test.describe('about terminal', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  test('types the session once the visitor scrolls to it', async ({ page }) => {
+    await page.goto('/')
+    const terminal = page.getByTestId('whoami')
+    await expect(terminal).toHaveAttribute('data-phase', 'waiting')
+    const heightBefore = (await terminal.boundingBox())?.height
+
+    await terminal.scrollIntoViewIfNeeded()
+
+    await expect(terminal).toHaveAttribute('data-phase', 'typing')
+    // The box keeps its final height while it types, so nothing below it jumps.
+    expect((await terminal.boundingBox())?.height).toBe(heightBefore)
+    await expect(terminal).toHaveAttribute('data-phase', 'done', { timeout: 15_000 })
+    await expect(terminal).toContainText('senior backend roles')
+  })
+
+  test('leaves the session as it is when it is already on screen', async ({ page }) => {
+    await page.goto('/#about')
+
+    await page.waitForTimeout(300)
+    await expect(page.getByTestId('whoami')).toHaveAttribute('data-phase', 'done')
+  })
+})
+
+test.describe('about terminal with reduced motion', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+
+  test('shows the whole session without typing', async ({ page }) => {
+    await page.goto('/')
+    const terminal = page.getByTestId('whoami')
+
+    await terminal.scrollIntoViewIfNeeded()
+
+    await expect(terminal).toHaveAttribute('data-phase', 'done')
+    await expect(terminal).toContainText('senior backend roles')
+  })
+})
