@@ -19,7 +19,8 @@
     "test:e2e": "playwright test",
     "test:visual": "node build/visualInDocker.ts",
     "test:visual:update": "node build/visualInDocker.ts --update-snapshots",
-    "social:images": "node build/socialImages.ts"
+    "social:images": "node build/socialImages.ts",
+    "docs:screenshots": "node build/readmeScreenshots.ts"
   },
   "dependencies": {
     "@fontsource-variable/geist": "5.3.1",
