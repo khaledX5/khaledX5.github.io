@@ -76,4 +76,13 @@ test.describe('link previews and icons', () => {
     const sitemap = (await fetchAsset(request, '/sitemap.xml', 'xml')).toString('utf8')
     expect(sitemap).toContain(`<loc>${SITE}</loc>`)
   })
+
+  test('tells search engines who the site belongs to', async ({ page }) => {
+    await page.goto('/')
+
+    const scripts = page.locator('head script[type="application/ld+json"]')
+    await expect(scripts).toHaveCount(1)
+    const person = JSON.parse((await scripts.textContent()) ?? '') as Record<string, unknown>
+    expect(person).toMatchObject({ '@type': 'Person', name: 'Khaled Karam', url: SITE })
+  })
 })

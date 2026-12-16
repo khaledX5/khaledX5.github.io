@@ -2,6 +2,7 @@
 export const PROFILE = {
   name: 'Khaled Karam',
   role: 'Senior backend engineer',
+  siteUrl: 'https://khaledx5.github.io/',
   cvPath: '/Khaled-Karam-CV.pdf',
   stack: ['Java', 'Spring Boot', 'Kafka', 'MongoDB', 'TypeScript'],
   email: 'khaledkaram113@gmail.com',
