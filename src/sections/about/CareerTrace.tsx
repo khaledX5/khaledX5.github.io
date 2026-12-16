@@ -91,7 +91,8 @@ function SpanRow({
         </span>
         <SpanBar span={span} />
       </button>
-      <div id={detailsId} hidden={!open} className="flex flex-col gap-3 pb-5">
+      <div id={detailsId} hidden={!open} className="relative flex flex-col gap-3 bg-surface pb-5">
+        {/* Solid, so the year lines behind the trace stop at the details. */}
         <p className="font-mono text-label text-text-muted">{span.where}</p>
         <p className="max-w-160 text-small text-text-muted">{span.summary}</p>
         {span.stack.length > 0 && (
