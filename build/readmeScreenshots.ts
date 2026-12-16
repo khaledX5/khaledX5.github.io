@@ -25,12 +25,22 @@ interface Scrollable {
 }
 
 const OUT_DIR = 'docs/screenshots'
-/** Long enough for section reveals and the packet animation to reach a resting frame. */
+/** Long enough for section reveals and the journey to reach a resting frame. */
 const SETTLE_MS = 1500
 
 const SHOTS: readonly Shot[] = [
   { file: 'home-desktop.png', width: 1440, height: 900 },
   { file: 'home-mobile.png', width: 375, height: 812, scale: 2 },
+  {
+    file: 'about.png',
+    width: 1440,
+    height: 1240,
+    hash: '#about',
+    // The finished drawing: every span at full length, the whole terminal session.
+    prepare: async (page) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' })
+    },
+  },
   {
     file: 'journey-failure.png',
     width: 1440,

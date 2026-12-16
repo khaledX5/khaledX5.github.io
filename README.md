@@ -7,7 +7,7 @@
 ![WCAG 2.2 AA](https://img.shields.io/badge/WCAG%202.2-AA-3dd68c)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-**My portfolio, drawn as a live system. One notification request travels a small architecture as you scroll, and every service on the way opens a real project.**
+**My portfolio, drawn as a live system. One notification request travels a small architecture as you scroll, and my own career is drawn as a trace next to it.**
 
 Backend work is invisible: a recruiter cannot click on an outbox or a retry topic. So the site shows it. You follow one request from the client, through the API, Kafka and a worker, to the provider that delivers it, then press a button and watch the same request fail, retry and land on the dead-letter topic.
 
@@ -37,14 +37,14 @@ Backend work is invisible: a recruiter cannot click on an outbox or a retry topi
 
 ## What is on the page
 
-| Section      | What it does                                                                                                                                 |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Hero**     | The headline, who I am, a button into the system and the CV as a PDF.                                                                        |
-| **System**   | The architecture map: five services, sync and async links, an amber packet travelling the path. Each service links to its step in the story. |
-| **Journey**  | A scroll story of one notification, step by step, with a trace panel and log lines. A button switches it to the failure path.                |
-| **Projects** | The systems I have built. Each card opens a case study: the problem, what I built, the stack, and links to the code or the live product.     |
-| **Videos**   | Short videos from my YouTube channel, Codenta. Local posters; the player only loads when you press play.                                     |
-| **Contact**  | Email (with a copy button), GitHub, LinkedIn and YouTube.                                                                                    |
+| Section      | What it does                                                                                                                             |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| **Hero**     | The headline, who I am, a button into the request story and the CV as a PDF.                                                             |
+| **About**    | A terminal that types `whoami` as you reach it, next to my career drawn as a trace: one span per job, open one to see what I did there.  |
+| **Journey**  | A scroll story of one notification, step by step, with a trace panel and log lines. A button switches it to the failure path.            |
+| **Projects** | The systems I have built. Each card opens a case study: the problem, what I built, the stack, and links to the code or the live product. |
+| **Videos**   | Short videos from my YouTube channel, Codenta. Local posters; the player only loads when you press play.                                 |
+| **Contact**  | Email and phone, each with a copy button, plus GitHub, LinkedIn and YouTube.                                                             |
 
 <p>
   <img src="docs/screenshots/journey-failure.png" width="49%" alt="The journey on the failure path: the trace panel shows four failed attempts and the event landing on the dead-letter topic">
@@ -73,11 +73,11 @@ npm run dev            # http://localhost:5173
 
 The direction is **Night Ops**: an observability screen at night. Deep navy, quiet lines, and one amber request that is always the brightest thing on screen. The navy and blue are the colours of my YouTube channel, so the videos and the site read as one brand. Type is Geist and Geist Mono, self-hosted.
 
-Motion always explains the system: a packet moves because a message moves, nothing loops just to look busy. With `prefers-reduced-motion` the map is still and complete.
+Motion always explains something: a span grows from the month it started, the terminal types because a shell types. With `prefers-reduced-motion` everything is shown finished.
 
 Tokens, contrast ratios, motion rules and the two directions I set aside are in **[DESIGN.md](DESIGN.md)**.
 
-<img src="docs/screenshots/system-map.png" alt="The system map: Client, API, Kafka, Worker and Provider joined by sync and async links, with the amber request on the way">
+<img src="docs/screenshots/about.png" alt="The about section: a terminal showing whoami, what I work on now and my stack, next to my career drawn as a trace of spans from 2011 to now">
 
 ## Architecture
 
@@ -85,22 +85,19 @@ One page, no router, no backend. React renders it to HTML at build time; in the 
 
 ```mermaid
 flowchart TB
-    data["src/data<br/>typed content"] --> map["src/system-map<br/>pure geometry + SVG"]
-    data --> sections["src/sections<br/>one folder per section"]
-    map --> sections
+    data["src/data<br/>typed content"] --> sections["src/sections<br/>one folder per section"]
     motion["src/motion<br/>observers · view transitions"] --> sections
     sections --> app["App.tsx"]
     app -->|"build: renderToString"| html["dist/index.html<br/>full content in HTML"]
     html -->|"browser: hydrateRoot"| live["interactive page"]
 ```
 
-| Module           | Responsibility                                                                                     |
-| ---------------- | -------------------------------------------------------------------------------------------------- |
-| `src/data`       | Every word and link on the site, typed. Editing a project never touches a component.               |
-| `src/system-map` | Lays out the map in viewBox units and times the packet. The math is pure and tested without a DOM. |
-| `src/sections`   | One folder per section, each self-contained.                                                       |
-| `src/motion`     | The only place that knows about scroll position, view transitions and reduced motion.              |
-| `build/`         | Build-time helpers: prerender, font preload, structured data, image and screenshot scripts.        |
+| Module         | Responsibility                                                                              |
+| -------------- | ------------------------------------------------------------------------------------------- |
+| `src/data`     | Every word and link on the site, typed. Editing a project never touches a component.        |
+| `src/sections` | One folder per section, each self-contained.                                                |
+| `src/motion`   | The only place that knows about scroll position, view transitions and reduced motion.       |
+| `build/`       | Build-time helpers: prerender, font preload, structured data, image and screenshot scripts. |
 
 ## Design decisions and trade-offs
 
@@ -112,21 +109,23 @@ The page is static, so it does not need a server or a router. A short script ren
 
 ### 2. No animation library
 
-The plan said GSAP and ScrollTrigger. When I measured, nothing needed them: the journey uses `IntersectionObserver`, section reveals and the reading trace are CSS scroll-driven animations, the packet is one `requestAnimationFrame` loop, and case studies open with the View Transitions API. I dropped GSAP rather than ship a library for nothing.
+The plan said GSAP and ScrollTrigger. When I measured, nothing needed them: the journey and the about terminal use `IntersectionObserver`, section reveals, career spans and the reading trace are CSS scroll-driven animations, and case studies open with the View Transitions API. I dropped GSAP rather than ship a library for nothing.
 
 **Trade-off.** Browsers without scroll-driven animations or view transitions get the finished page and an instant dialog. Nothing is missing, it just does not move.
 
-### 3. The map is geometry first, drawing second
+### 3. The career trace is worked out, not drawn
 
-`layout.ts` turns the node list into boxes and segments in SVG viewBox units, and `packet.ts` turns elapsed time into a position. Both are pure functions with unit tests, including one that checks every label fits inside its box. The component only draws what they return. Below 1024 px the same data is laid out vertically, because a horizontal row of five services became too small to read.
+Every span in `career.ts` carries the dates from my CV, and pure functions turn them into bar positions, periods and durations ("1y 2m"), with unit tests. Running spans end at a fixed month, `CAREER_AS_OF`, not at today's date: the HTML rendered at build time then matches what the browser hydrates, and the screenshot baselines do not change every month.
+
+**Trade-off.** One date to move by hand when the CV changes. The terminal follows the same idea: the HTML holds the finished session, so it reads without script, and the typing is a list of frames computed from the text.
 
 ### 4. Content is data
 
-Projects, videos, journey steps, the map and my profile live in `src/data` as typed constants. The structured data for search engines (`schema.org/Person`) is built from the same `PROFILE` the contact section shows, so the two cannot drift apart.
+Projects, videos, journey steps, my career and my profile live in `src/data` as typed constants. The structured data for search engines (`schema.org/Person`) is built from the same `PROFILE` the contact section shows, so the two cannot drift apart.
 
 ### 5. Reduced motion is a designed state
 
-It is not "turn the animations off". The map is drawn complete with no packet, the trace bar is shown finished, sections appear without a reveal, and the case study dialog opens without a transition. Tests cover it at the unit level (stubbed `matchMedia`) and end to end.
+It is not "turn the animations off". The terminal shows the whole session, career spans are drawn full length, the reading trace is shown finished, sections appear without a reveal, and the case study dialog opens without a transition. Tests cover it at the unit level (stubbed `matchMedia`) and end to end.
 
 ### 6. No YouTube request until you press play
 
@@ -140,7 +139,7 @@ Font rendering differs between Windows, macOS and Linux, so baselines made on a 
 
 | Layer         | Tool                    | What it covers                                                                                                                                                                       |
 | ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Unit          | Vitest, Testing Library | Content rules, map layout and label fit, packet timing, reduced motion, view transitions, every section, build helpers.                                                              |
+| Unit          | Vitest, Testing Library | Content rules, career positions and durations, typing frames, reduced motion, view transitions, every section, build helpers.                                                        |
 | End to end    | Playwright              | Journey scroll and failure path, case study dialog (Escape returns focus), lazy videos, shared `/#section` links, hydration without mismatch, font preload, CV, link preview assets. |
 | Accessibility | `@axe-core/playwright`  | WCAG 2.2 AA at 375, 768, 1024, 1440 and 1920 px, plus the open dialog and the failure path.                                                                                          |
 | Visual        | Playwright screenshots  | The page at five widths and an open case study at two, compared pixel by pixel.                                                                                                      |
@@ -156,7 +155,7 @@ Measured on the production build with Playwright and the Chrome DevTools Protoco
 | Preload the two first-screen fonts | Layout shift 0.001 → 0                             |
 | Prerender the page at build time   | First and largest contentful paint ~1340 → ~910 ms |
 
-Lighthouse (mobile, local production build): **Best Practices 100**, **SEO 100**, **Accessibility 96**. The one flagged item is the system section caught in the middle of its scroll reveal at the fold; the same check on the settled page passes, and that is what CI enforces.
+Lighthouse (mobile, local production build): **Best Practices 100**, **SEO 100**, **Accessibility 96**. The one flagged item is a section caught in the middle of its scroll reveal at the fold; the same check on the settled page passes, and that is what CI enforces.
 
 ## Delivery
 
@@ -176,9 +175,8 @@ The site only deploys when everything before it passes, and a deployment is neve
 
 ```
 src/
-  data/          content and the map's nodes and links (typed, tested)
-  system-map/    layout.ts, packet.ts (pure), SystemMap.tsx (SVG)
-  sections/      hero, system, journey, projects, videos, contact
+  data/          content: profile, career, journey, projects, videos (typed, tested)
+  sections/      hero, about, journey, projects, videos, contact
   motion/        useInView, useActiveStep, useReducedMotion, viewTransition
   layout/        header, footer, hash links
   ui/            buttons, icons, container

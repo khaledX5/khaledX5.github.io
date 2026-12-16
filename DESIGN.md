@@ -5,9 +5,9 @@ Working notes for the look and motion of this site. Tokens live in
 
 ## Direction: Night Ops
 
-The site is a live system map. One request travels a small architecture
-(client, API, Kafka, worker, delivery provider) as the visitor scrolls, and each service
-opens a real project. The look is an observability screen at night: deep navy,
+The site is a live system. One request travels a small architecture
+(client, API, Kafka, worker, delivery provider) as the visitor scrolls, and the
+owner's own career is drawn the same way, as a trace. The look is an observability screen at night: deep navy,
 quiet lines, one amber request that is always the brightest thing on screen.
 
 Why it fits: the work being shown is backend architecture, which is usually
@@ -35,7 +35,7 @@ Directions explored and set aside:
 | `text-muted`  | `#8FA3BF` | secondary text, labels                | 7.4 (6.7 on panel)  |
 | `accent`      | `#028BEB` | links, active service, primary button | 5.4 (4.8 on panel)  |
 | `accent-hi`   | `#3AA8F5` | focus ring, hover                     | 7.4                 |
-| `signal`      | `#F2B544` | the request, and nothing else         | 10.4                |
+| `signal`      | `#F2B544` | what is live: the request, the cursor | 10.4                |
 | `ok`          | `#3DD68C` | delivered                             | 10.2                |
 | `fail`        | `#F2665A` | retry, dead letter                    | 6.2                 |
 
@@ -70,23 +70,28 @@ Every text pair passes WCAG AA. Navy text on `accent` (5.4) and on `signal`
 - Case studies open with a View Transition: the card's panel grows into the
   dialog and shrinks back on close. The snapshots keep their real size and
   hand over with a short fade, so text never stretches.
-- Every service on the map is a link to its step in the journey. Hover or
-  keyboard focus lights the service and the links that touch it in blue
-  (amber stays with the packet); focus adds a stronger ring.
+- The about terminal types its session once, when it scrolls into view: each
+  command one key at a time, its output at once, like a shell. The finished
+  session is in the HTML and holds the box at its final height, so nothing
+  below it moves. One already on screen at load is left as it is.
+- Career spans grow from their start month as each row scrolls in. A span that
+  is still running ends in a softly pulsing amber dot.
 - Scroll motion is CSS only (scroll-driven animations): a 2 px trace under
   the header grows as the visitor reads down the page, and section headers and
   cards rise into place as they enter. Browsers without scroll timelines get
   the finished page.
 - Accessibility checks (axe) run on the settled page with reduced motion: a
   card half way through its reveal is see-through and would fail contrast.
-- `prefers-reduced-motion`: the map is shown complete and still, the trace is
-  shown finished, no packets travel.
+- `prefers-reduced-motion`: the terminal shows the whole session, career spans
+  are drawn full length, the reading trace is shown finished, no packets travel.
 
 ## Rules
 
 Do:
 
-- Keep amber for the request only. If two things glow, neither means anything.
+- Keep amber for what is live right now: the request in flight, the terminal
+  cursor, a career span still running. If anything else glows, none of it means
+  anything.
 - Pair every action button with an icon, and give every button a hover state
   (solid fill turns into its own outline).
 - Write real content. No placeholder text, no invented numbers.
