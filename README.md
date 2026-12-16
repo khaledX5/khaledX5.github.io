@@ -84,33 +84,13 @@ Tokens, contrast ratios, motion rules and the two directions I set aside are in 
 One page, no router, no backend. React renders it to HTML at build time; in the browser, React takes over the same markup.
 
 ```mermaid
-flowchart LR
-    subgraph content["src/data: typed content, no UI"]
-        profile["profile.ts"]
-        system["system.ts<br/>nodes and links"]
-        journey["journey.ts<br/>steps and logs"]
-        projects["projects.ts · videos.ts"]
-    end
-
-    subgraph ui["UI"]
-        map["system-map<br/>pure geometry + SVG"]
-        sections["sections<br/>hero · journey · projects · videos · contact"]
-        motion["motion<br/>observers · view transitions · reduced motion"]
-    end
-
-    system --> map
-    profile --> sections
-    journey --> sections
-    projects --> sections
+flowchart TB
+    data["src/data<br/>typed content"] --> map["src/system-map<br/>pure geometry + SVG"]
+    data --> sections["src/sections<br/>one folder per section"]
     map --> sections
-    motion --> sections
-    sections --> app["App"]
-```
-
-```mermaid
-flowchart LR
-    src["src/"] -->|vite build| dist["dist/ assets"]
-    dist -->|"build/prerender.ts<br/>renderToString"| html["dist/index.html<br/>full content in HTML"]
+    motion["src/motion<br/>observers · view transitions"] --> sections
+    sections --> app["App.tsx"]
+    app -->|"build: renderToString"| html["dist/index.html<br/>full content in HTML"]
     html -->|"browser: hydrateRoot"| live["interactive page"]
 ```
 
