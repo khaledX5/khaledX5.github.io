@@ -13,6 +13,15 @@ afterEach(() => {
 })
 
 describe('ContactSection', () => {
+  it('waves hello beside the details, loading the picture only when it is near', () => {
+    render(<ContactSection />)
+
+    const portrait = screen.getByRole('img', {
+      name: `${PROFILE.name} as a 3D character, waving hello`,
+    })
+    expect(portrait).toHaveAttribute('loading', 'lazy')
+  })
+
   it('shows the email as a mailto link', () => {
     render(<ContactSection />)
 

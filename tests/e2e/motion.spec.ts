@@ -91,7 +91,7 @@ test.describe('about terminal with reduced motion', () => {
 const portraitTurn = (page: Page) =>
   page
     .getByRole('figure')
-    .filter({ has: page.getByRole('img', { name: /as a 3D character/ }) })
+    .filter({ has: page.getByRole('img', { name: /as a 3D character: glasses/ }) })
     .evaluate((element) =>
       parseFloat((element as HTMLElement).style.getPropertyValue('--tilt-y') || '0'),
     )
@@ -101,7 +101,7 @@ test.describe('hero portrait', () => {
 
   test('loads the picture in a modern format', async ({ page }) => {
     await page.goto('/')
-    const image = page.getByRole('img', { name: /as a 3D character/ })
+    const image = page.getByRole('img', { name: /as a 3D character: glasses/ })
 
     await expect(image).toBeVisible()
     await expect
