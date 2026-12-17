@@ -15,7 +15,7 @@ Backend work is invisible: a recruiter cannot click on an outbox or a retry topi
 
 <p>
   <img src="docs/screenshots/home-desktop.png" width="620" alt="The first screen: the headline Every request, traced, an introduction, two buttons, and a 3D portrait of me standing out of a monitoring panel">
-  <img src="docs/screenshots/home-mobile.png" width="186" alt="The first screen on a phone">
+  <img src="docs/screenshots/home-mobile.png" width="186" alt="The first screen on a phone: the 3D portrait above the headline">
 </p>
 
 ---
@@ -62,7 +62,7 @@ npm run dev            # http://localhost:5173
 
 | Command                            | What it runs                                                                               |
 | ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| `npm run verify`                   | Prettier check, ESLint, type check, unit tests and the production build. CI runs the same. |
+| `npm run verify`                   | Prettier check, ESLint, type check, unit tests with coverage (80% minimum) and the build.  |
 | `npm run test:e2e`                 | Playwright end-to-end and accessibility tests against the production build.                |
 | `npm run test:visual`              | Screenshot tests inside the Playwright Linux image (needs Docker), the same image CI uses. |
 | `npm run build && npm run preview` | The site exactly as it ships: prerendered HTML, then hydration.                            |
@@ -137,12 +137,12 @@ Font rendering differs between Windows, macOS and Linux, so baselines made on a 
 
 ## Testing
 
-| Layer         | Tool                    | What it covers                                                                                                                                                                       |
-| ------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Unit          | Vitest, Testing Library | Content rules, career positions and durations, typing frames, reduced motion, view transitions, every section, build helpers.                                                        |
-| End to end    | Playwright              | Journey scroll and failure path, case study dialog (Escape returns focus), lazy videos, shared `/#section` links, hydration without mismatch, font preload, CV, link preview assets. |
-| Accessibility | `@axe-core/playwright`  | WCAG 2.2 AA at 375, 768, 1024, 1440 and 1920 px, plus the open dialog and the failure path.                                                                                          |
-| Visual        | Playwright screenshots  | The page at five widths and an open case study at two, compared pixel by pixel.                                                                                                      |
+| Layer         | Tool                    | What it covers                                                                                                                                                                                 |
+| ------------- | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Unit          | Vitest, Testing Library | Content rules, career positions and durations, typing frames, reduced motion, view transitions, every section, build helpers. Coverage must stay at 80% or more.                               |
+| End to end    | Playwright              | Journey scroll and failure path, case study dialog (Escape returns focus), lazy videos, shared `/#section` links, hydration without mismatch, font preload, CV, link preview assets, 404 page. |
+| Accessibility | `@axe-core/playwright`  | WCAG 2.2 AA at 375, 768, 1024, 1440 and 1920 px, plus the open dialog and the failure path.                                                                                                    |
+| Visual        | Playwright screenshots  | The page at five widths and an open case study at two, compared pixel by pixel.                                                                                                                |
 
 Two lessons are written into the tests. Axe runs on the settled page (reduced motion), because a section half way through its fade-in is see-through for a moment no one reads. And tests that are not about motion use reduced motion too, so a click never lands on a button that is still sliding into place.
 

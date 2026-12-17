@@ -81,7 +81,11 @@ Every text pair passes WCAG AA. Navy text on `accent` (5.4) and on `signal`
   together to face the pointer (at most 8°), and their different depths make it
   read as 3D. It moves only when the visitor moves; touch screens and reduced
   motion get it facing the front. AVIF and WebP, 400 and 796 px wide, from
-  `public/portrait/`.
+  `public/portrait/`. On phones it sits above the headline, so the first
+  screen shows a whole face.
+- The contact panel has the same character waving hello. It does not move: it
+  stands on the panel's bottom edge on desktop and fades out above the heading
+  on phones. It loads only when the visitor scrolls near it.
 - Scroll motion is CSS only (scroll-driven animations): a 2 px trace under
   the header grows as the visitor reads down the page, and section headers and
   cards rise into place as they enter. Browsers without scroll timelines get
