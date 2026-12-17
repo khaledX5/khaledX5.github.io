@@ -52,7 +52,8 @@ export function Hero() {
           </ul>
         </div>
 
-        <HeroPortrait />
+        {/* On phones the portrait comes first, so the first screen shows a whole face. */}
+        <HeroPortrait className="order-first lg:order-none" />
       </Container>
     </section>
   )

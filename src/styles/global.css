@@ -83,12 +83,25 @@
     mask-image: linear-gradient(to bottom, #000 80%, transparent 98%);
   }
 
-  /* In the panel's empty top-left corner, clear of the character at every angle. */
+  /*
+   * Small screens: on the panel's bottom edge, where the character has faded out.
+   * Desktop: in the panel's empty top-left corner, clear of the character at every angle.
+   */
   .hero-portrait-tag {
     position: absolute;
-    left: 1rem;
-    top: calc(22% + 1rem);
-    transform: translateZ(70px);
+    left: 50%;
+    bottom: -0.75rem;
+    white-space: nowrap;
+    transform: translateX(-50%) translateZ(70px);
+  }
+
+  @media (width >= 64rem) {
+    .hero-portrait-tag {
+      left: 1rem;
+      top: calc(22% + 1rem);
+      bottom: auto;
+      transform: translateZ(70px);
+    }
   }
 }
 
