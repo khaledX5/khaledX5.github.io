@@ -49,24 +49,44 @@ export function stubAnimationFrames() {
   }
 }
 
-/** IntersectionObserver that reports the element as on or off screen. */
-export function stubIntersection(isIntersecting: boolean) {
+/** An IntersectionObserver the test drives: `report` sends it what is on screen. */
+export interface FakeObserver {
+  readonly targets: readonly Element[]
+  readonly disconnected: boolean
+  report(entries: readonly Partial<IntersectionObserverEntry>[]): void
+}
+
+/** Replaces IntersectionObserver; every observer the page makes lands in the returned list. */
+export function stubIntersectionObserver(): readonly FakeObserver[] {
+  const observers: FakeObserver[] = []
+
   vi.stubGlobal(
     'IntersectionObserver',
-    class {
+    class implements FakeObserver {
+      readonly targets: Element[] = []
+      disconnected = false
       private readonly callback: IntersectionObserverCallback
+
       constructor(callback: IntersectionObserverCallback) {
         this.callback = callback
+        observers.push(this)
       }
+
       observe(target: Element) {
+        this.targets.push(target)
+      }
+
+      disconnect() {
+        this.disconnected = true
+      }
+
+      report(entries: readonly Partial<IntersectionObserverEntry>[]) {
         this.callback(
-          [{ isIntersecting, target } as IntersectionObserverEntry],
+          entries as IntersectionObserverEntry[],
           this as unknown as IntersectionObserver,
         )
       }
-      disconnect() {
-        // nothing to release
-      }
     },
   )
+  return observers
 }

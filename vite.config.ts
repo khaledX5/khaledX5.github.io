@@ -13,5 +13,22 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}', 'build/**/*.test.ts'],
     restoreMocks: true,
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}', 'build/**/*.ts'],
+      exclude: [
+        '**/*.test.{ts,tsx}',
+        'src/test/**',
+        // Entry points and build scripts: they only wire things up, and e2e tests run them.
+        'src/main.tsx',
+        'src/entry-server.tsx',
+        'build/prerender.ts',
+        'build/readmeScreenshots.ts',
+        'build/socialImages.ts',
+        'build/visualInDocker.ts',
+      ],
+      reporter: ['text-summary', 'html'],
+      thresholds: { lines: 80, functions: 80, branches: 80, statements: 80 },
+    },
   },
 })

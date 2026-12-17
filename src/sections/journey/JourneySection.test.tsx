@@ -1,8 +1,9 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { FAILURE_PATH, HAPPY_PATH, statusAt, stepAnchor } from '../../data/journey.ts'
 import { SYSTEM_NODES } from '../../data/system.ts'
+import { stubIntersectionObserver } from '../../test/browser-stubs.ts'
 import { JourneySection } from './JourneySection.tsx'
 
 describe('statusAt', () => {
@@ -97,5 +98,32 @@ describe('JourneySection anchors', () => {
     expect(container.querySelector(`#${stepAnchor('provider')} h3`)).toHaveTextContent(
       'The provider is down',
     )
+  })
+})
+
+describe('JourneySection while scrolling', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('lights up the step that crosses the middle of the screen', () => {
+    const observers = stubIntersectionObserver()
+    render(<JourneySection />)
+    const [observer] = observers
+    const steps = observer?.targets ?? []
+    const [first, second, , fourth] = steps
+    if (first === undefined || second === undefined || fourth === undefined)
+      throw new Error('no steps')
+    expect(steps).toHaveLength(HAPPY_PATH.length)
+
+    act(() => {
+      observer?.report([
+        { isIntersecting: false, target: second },
+        { isIntersecting: true, target: fourth },
+      ])
+    })
+
+    expect(fourth).toHaveAttribute('data-active', 'true')
+    expect(first).toHaveAttribute('data-active', 'false')
   })
 })

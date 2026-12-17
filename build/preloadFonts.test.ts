@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { fontPreloadTags } from './preloadFonts.ts'
+import type { HtmlTagDescriptor, ResolvedConfig } from 'vite'
+import { fontPreloadTags, preloadFonts } from './preloadFonts.ts'
 
 const BUNDLE = [
   'assets/index-DNks66GW.js',
@@ -37,5 +38,36 @@ describe('fontPreloadTags', () => {
 
   it('adds nothing when the fonts are missing from the bundle', () => {
     expect(fontPreloadTags(['assets/index.js'], '/')).toEqual([])
+  })
+})
+
+describe('preloadFonts', () => {
+  interface PostTransform {
+    readonly handler: (
+      html: string,
+      context: { bundle?: Record<string, unknown> },
+    ) => HtmlTagDescriptor[]
+  }
+
+  it('preloads the fonts from the built bundle under the site base', () => {
+    const plugin = preloadFonts()
+    const configResolved = plugin.configResolved as (config: Pick<ResolvedConfig, 'base'>) => void
+    configResolved({ base: '/site/' })
+
+    const transform = plugin.transformIndexHtml as unknown as PostTransform
+    const tags = transform.handler('', {
+      bundle: Object.fromEntries(BUNDLE.map((file) => [file, {}])),
+    })
+
+    expect(tags.map((tag) => tag.attrs?.href)).toEqual([
+      '/site/assets/geist-latin-wght-normal-BgDaEnEv.woff2',
+      '/site/assets/geist-mono-latin-wght-normal-XN7g48iV.woff2',
+    ])
+  })
+
+  it('adds nothing when there is no bundle, as in the dev server', () => {
+    const transform = preloadFonts().transformIndexHtml as unknown as PostTransform
+
+    expect(transform.handler('', {})).toEqual([])
   })
 })
