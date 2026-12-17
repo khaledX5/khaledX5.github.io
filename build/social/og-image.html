@@ -31,9 +31,10 @@
       }
 
       body {
+        position: relative;
         display: flex;
         flex-direction: column;
-        padding: 64px 80px 72px;
+        padding: 64px 0 72px 80px;
         color: #e8eef6;
         font-family: 'Geist', sans-serif;
         background:
@@ -43,11 +44,29 @@
           #000a1c;
       }
 
+      .content {
+        display: flex;
+        flex-direction: column;
+        width: 700px;
+        height: 100%;
+      }
+
+      .portrait {
+        position: absolute;
+        right: 24px;
+        bottom: 0;
+        width: 400px;
+        height: auto;
+        -webkit-mask-image: linear-gradient(to bottom, #000 85%, transparent);
+        mask-image: linear-gradient(to bottom, #000 85%, transparent);
+      }
+
       .mono {
         font-family: 'Geist Mono', monospace;
       }
 
       .bar {
+        width: 1040px;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -84,7 +103,7 @@
 
       h1 {
         margin: 56px 0 0;
-        font-size: 104px;
+        font-size: 96px;
         font-weight: 650;
         line-height: 0.98;
         letter-spacing: -0.04em;
@@ -109,7 +128,7 @@
 
       .node {
         flex: none;
-        min-width: 156px;
+        min-width: 150px;
         padding: 14px 18px;
         border: 2px solid #2a4470;
         border-radius: 12px;
@@ -157,40 +176,33 @@
     </style>
   </head>
   <body>
+    <img class="portrait" src="../../public/portrait/khaled-796.webp" alt="" />
     <div class="bar mono">
       <span><span class="path">~/</span> khaled-karam<span class="cursor"></span></span>
       <span class="status">khaledx5.github.io</span>
     </div>
 
-    <h1>Every request,<br />traced.</h1>
-    <p class="who">
-      <strong>Khaled Karam</strong> · Senior backend engineer · Java, Spring Boot, Kafka
-    </p>
+    <div class="content">
+      <h1>Every request,<br />traced.</h1>
+      <p class="who">
+        <strong>Khaled Karam</strong> · Senior backend engineer<br />Java, Spring Boot, Kafka
+      </p>
 
-    <div class="map">
-      <div class="node">
-        <div class="label">Client</div>
-        <div class="tech mono">web · mobile</div>
-      </div>
-      <div class="link"></div>
-      <div class="node">
-        <div class="label">API</div>
-        <div class="tech mono">Spring Boot</div>
-      </div>
-      <div class="link async"></div>
-      <div class="node active">
-        <div class="label">Kafka</div>
-        <div class="tech mono">notifications</div>
-      </div>
-      <div class="link async"><span class="packet"></span></div>
-      <div class="node">
-        <div class="label">Worker</div>
-        <div class="tech mono">consumer group</div>
-      </div>
-      <div class="link"></div>
-      <div class="node">
-        <div class="label">Provider</div>
-        <div class="tech mono">email · SMS · push</div>
+      <div class="map">
+        <div class="node">
+          <div class="label">API</div>
+          <div class="tech mono">Spring Boot</div>
+        </div>
+        <div class="link async"></div>
+        <div class="node active">
+          <div class="label">Kafka</div>
+          <div class="tech mono">notifications</div>
+        </div>
+        <div class="link async"><span class="packet"></span></div>
+        <div class="node">
+          <div class="label">Worker</div>
+          <div class="tech mono">consumer group</div>
+        </div>
       </div>
     </div>
   </body>
