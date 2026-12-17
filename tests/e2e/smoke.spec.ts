@@ -28,3 +28,15 @@ for (const viewport of VIEWPORTS) {
     })
   })
 }
+
+test.describe('a page that does not exist', () => {
+  test('gets a 404 page in the site style that leads back home', async ({ page }) => {
+    // GitHub Pages answers every unknown path with this file.
+    await page.goto('/404.html')
+
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This request went nowhere.')
+    await expect(page.getByText('/404.html')).toBeVisible()
+    await page.getByRole('link', { name: 'Back to the home page' }).click()
+    await expect(page.getByRole('heading', { name: 'Every request, traced.' })).toBeVisible()
+  })
+})

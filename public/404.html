@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#000a1c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>404 · No route for this request · Khaled Karam</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #000a1c;
+        --surface: #000f28;
+        --line: #1c3358;
+        --text: #e8eef6;
+        --muted: #8fa3bf;
+        --accent: #028beb;
+        --accent-hi: #3aa8f5;
+        --fail: #f2665a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        width: min(100%, 40rem);
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: var(--surface);
+      }
+
+      .mono {
+        font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+      }
+
+      .trace {
+        margin: 0;
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+
+      .fail {
+        color: var(--fail);
+      }
+
+      h1 {
+        margin: 24px 0 8px;
+        font-size: clamp(2rem, 1.4rem + 3vw, 3rem);
+        line-height: 1.05;
+        letter-spacing: -0.04em;
+      }
+
+      p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: 24px;
+        padding: 0 20px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #000f28;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      a:hover {
+        background: var(--accent-hi);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent-hi);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <pre class="trace mono"><span>GET <span id="path">this page</span></span>
+<span>→ api      no route matches</span>
+<span class="fail">← 404      not found</span></pre>
+      <h1>This request went nowhere.</h1>
+      <p>The page you asked for does not exist, or it has moved. Everything else is up.</p>
+      <a href="/">Back to the home page</a>
+    </main>
+    <script>
+      document.getElementById('path').textContent = location.pathname
+    </script>
+  </body>
+</html>
