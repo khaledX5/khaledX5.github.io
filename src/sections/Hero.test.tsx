@@ -28,6 +28,14 @@ describe('Hero', () => {
     expect(cv).toHaveAttribute('type', 'application/pdf')
   })
 
+  it('shows the owner as a 3D portrait', () => {
+    render(<Hero />)
+
+    expect(
+      screen.getByRole('img', { name: new RegExp(`^${PROFILE.name} as a 3D character`) }),
+    ).toBeInTheDocument()
+  })
+
   it('lists the main stack', () => {
     render(<Hero />)
 

@@ -44,6 +44,52 @@
     transform-origin: left;
     pointer-events: none;
   }
+
+  /*
+   * The hero portrait: three layers at different depths (panel, character, location tag).
+   * usePointerTilt sets --tilt-x and --tilt-y; without a mouse they stay 0 and nothing moves.
+   */
+  .hero-portrait {
+    perspective: 1000px;
+  }
+
+  .hero-portrait-stage {
+    position: relative;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform var(--duration-transition) var(--ease-out);
+  }
+
+  /* A monitoring panel behind the character; the head rises out of its top edge. */
+  .hero-portrait-panel {
+    position: absolute;
+    inset: 22% 0 0;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-surface);
+    background-image:
+      linear-gradient(var(--color-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    background-position: center;
+    transform: translateZ(-40px);
+  }
+
+  .hero-portrait-image {
+    position: relative;
+    display: block;
+    transform: translateZ(30px);
+    /* The render stops at the waist: fade it into the panel instead of cutting it. */
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 98%);
+  }
+
+  /* In the panel's empty top-left corner, clear of the character at every angle. */
+  .hero-portrait-tag {
+    position: absolute;
+    left: 1rem;
+    top: calc(22% + 1rem);
+    transform: translateZ(70px);
+  }
 }
 
 @keyframes trace-progress {

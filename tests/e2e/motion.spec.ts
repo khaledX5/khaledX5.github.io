@@ -86,3 +86,52 @@ test.describe('about terminal with reduced motion', () => {
     await expect(terminal).toContainText('senior backend roles')
   })
 })
+
+/** How far the hero portrait has turned left or right, in degrees, from its CSS property. */
+const portraitTurn = (page: Page) =>
+  page
+    .getByRole('figure')
+    .filter({ has: page.getByRole('img', { name: /as a 3D character/ }) })
+    .evaluate((element) =>
+      parseFloat((element as HTMLElement).style.getPropertyValue('--tilt-y') || '0'),
+    )
+
+test.describe('hero portrait', () => {
+  test.use({ viewport: { width: 1440, height: 900 } })
+
+  test('loads the picture in a modern format', async ({ page }) => {
+    await page.goto('/')
+    const image = page.getByRole('img', { name: /as a 3D character/ })
+
+    await expect(image).toBeVisible()
+    await expect
+      .poll(() => image.evaluate((element) => (element as HTMLImageElement).naturalWidth))
+      .toBeGreaterThan(0)
+    expect(await image.evaluate((element) => (element as HTMLImageElement).currentSrc)).toMatch(
+      /\/portrait\/khaled-\d+\.(avif|webp)$/,
+    )
+  })
+
+  test('turns to face the mouse and back when it leaves', async ({ page }) => {
+    await page.goto('/')
+
+    await page.mouse.move(1430, 450)
+    await expect.poll(() => portraitTurn(page)).toBeGreaterThan(0)
+
+    await page.mouse.move(10, 450)
+    await expect.poll(() => portraitTurn(page)).toBeLessThan(0)
+  })
+})
+
+test.describe('hero portrait with reduced motion', () => {
+  test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+
+  test('stays facing the front', async ({ page }) => {
+    await page.goto('/')
+
+    await page.mouse.move(1430, 450)
+    await page.waitForTimeout(200)
+
+    expect(await portraitTurn(page)).toBe(0)
+  })
+})

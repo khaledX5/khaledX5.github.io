@@ -76,6 +76,12 @@ Every text pair passes WCAG AA. Navy text on `accent` (5.4) and on `signal`
   below it moves. One already on screen at load is left as it is.
 - Career spans grow from their start month as each row scrolls in. A span that
   is still running ends in a softly pulsing amber dot.
+- The hero portrait is the owner as a 3D character standing out of a monitoring
+  panel. With a mouse, the panel, the character and the location tag turn
+  together to face the pointer (at most 8°), and their different depths make it
+  read as 3D. It moves only when the visitor moves; touch screens and reduced
+  motion get it facing the front. AVIF and WebP, 400 and 796 px wide, from
+  `public/portrait/`.
 - Scroll motion is CSS only (scroll-driven animations): a 2 px trace under
   the header grows as the visitor reads down the page, and section headers and
   cards rise into place as they enter. Browsers without scroll timelines get
