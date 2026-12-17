@@ -14,7 +14,7 @@ Backend work is invisible: a recruiter cannot click on an outbox or a retry topi
 **Live: [khaledx5.github.io](https://khaledx5.github.io)**
 
 <p>
-  <img src="docs/screenshots/home-desktop.png" width="620" alt="The first screen: the headline Every request, traced, an introduction and two buttons">
+  <img src="docs/screenshots/home-desktop.png" width="620" alt="The first screen: the headline Every request, traced, an introduction, two buttons, and a 3D portrait of me standing out of a monitoring panel">
   <img src="docs/screenshots/home-mobile.png" width="186" alt="The first screen on a phone">
 </p>
 
